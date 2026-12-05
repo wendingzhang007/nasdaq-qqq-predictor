@@ -330,7 +330,16 @@ def main():
         hedge_desc = f"资金避险意愿不高（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
         hedge_color = "green"
 
-    # 4. 保存看板数据到 docs/data.json
+    # 4. 提取近 3 年（约 756 个交易日）恐慌指数历史走势
+    fear_slice = raw_df.iloc[-756:]
+    fear_history = {
+        "dates": [d.strftime("%Y-%m-%d") for d in fear_slice.index],
+        "vxn": [round(float(x), 2) for x in fear_slice["vxn"]],
+        "vix": [round(float(x), 2) for x in fear_slice["vix"]],
+        "qqq": [round(float(x), 2) for x in fear_slice["qqq_close"]],
+    }
+
+    # 5. 保存看板数据到 docs/data.json
     os.makedirs("docs", exist_ok=True)
     bj_now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M")
     dashboard_data = {
@@ -360,6 +369,8 @@ def main():
                 "value": f"近3月 {vxn_pct:.0%} 分位",
                 "explain": panic_desc,
                 "color": panic_color,
+                "action_hint": "点击查看 3 年历史走势 →",
+                "modal": "fear",
             },
             {
                 "title": "机构避险动作 (VIXY)",
@@ -368,6 +379,7 @@ def main():
                 "color": hedge_color,
             },
         ],
+        "fear_history": fear_history,
         "recent_summary": f"近 {evaluated} 个已收盘交易日方向命中 {hits}/{evaluated} ({hits / evaluated:.1%})",
         "recent_history": recent_history,
     }
