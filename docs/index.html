@@ -295,7 +295,7 @@
     }
     .legend span strong { color: #e5e7eb; }
 
-    /* Modal for Fear Index 3-Year Chart */
+    /* Modal for 3-Year Trend Charts */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -487,7 +487,7 @@
         </div>
       </div>
 
-      <div class="section-title">为什么这样判断？（核心因子拆解）</div>
+      <div class="section-title">为什么这样判断？（点击任意卡片可查看 3 年走势图）</div>
       <div class="metrics-grid" id="metrics-grid"></div>
 
       <div class="section-title">近期每日预测与实盘对比</div>
@@ -522,35 +522,32 @@
     </div>
   </div>
 
-  <!-- 恐慌指数 3 年历史走势弹窗 -->
-  <div id="fear-modal" class="modal-backdrop hidden">
+  <!-- 通用 3 年历史走势弹窗 -->
+  <div id="chart-modal" class="modal-backdrop hidden">
     <div class="modal-panel">
       <div class="modal-top">
         <div>
-          <div class="modal-title">恐慌指数历史走势（支持近 3 年）</div>
-          <div class="modal-sub">纳指恐慌指数 (^VXN) vs 标普恐慌指数 (^VIX) —— 数值越高代表市场越紧张</div>
+          <div class="modal-title" id="modal-title">历史走势</div>
+          <div class="modal-sub" id="modal-sub">近 3 年日线数据</div>
         </div>
-        <button id="close-fear-modal" class="close-btn" type="button" aria-label="关闭">✕</button>
+        <button id="close-chart-modal" class="close-btn" type="button" aria-label="关闭">✕</button>
       </div>
 
       <div class="chart-controls">
-        <div class="range-tabs" id="fear-range-tabs">
+        <div class="range-tabs" id="chart-range-tabs">
           <button class="range-tab" data-days="63" type="button">近 3 个月</button>
           <button class="range-tab" data-days="252" type="button">近 1 年</button>
           <button class="range-tab active" data-days="756" type="button">近 3 年</button>
         </div>
-        <div class="chart-legend">
-          <span><i class="dot" style="background:#f59e0b"></i>纳指恐慌 (^VXN)</span>
-          <span><i class="dot" style="background:#60a5fa"></i>标普恐慌 (^VIX)</span>
-        </div>
+        <div class="chart-legend" id="modal-legend"></div>
       </div>
 
-      <div class="chart-box" id="fear-chart-box">
-        <div class="chart-tooltip" id="fear-tooltip"></div>
-        <svg id="fear-svg" viewBox="0 0 800 300" style="width:100%; height:auto; display:block;"></svg>
+      <div class="chart-box" id="chart-box">
+        <div class="chart-tooltip" id="chart-tooltip"></div>
+        <svg id="modal-svg" viewBox="0 0 800 300" style="width:100%; height:auto; display:block;"></svg>
       </div>
 
-      <div class="fear-stats" id="fear-stats"></div>
+      <div class="fear-stats" id="modal-stats"></div>
     </div>
   </div>
 
@@ -559,7 +556,8 @@
     const STORAGE_KEY = "qqq_dashboard_auth_v1";
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     let GLOBAL_DATA = null;
-    let CURRENT_FEAR_DAYS = 756;
+    let CURRENT_MODAL_TYPE = "fear";
+    let CURRENT_RANGE_DAYS = 756;
 
     async function sha256(text) {
       const buf = new TextEncoder().encode(text);
@@ -579,7 +577,7 @@
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("pwd-input").value = "";
       document.getElementById("error-msg").textContent = "";
-      document.getElementById("fear-modal").classList.add("hidden");
+      document.getElementById("chart-modal").classList.add("hidden");
       document.getElementById("dashboard-screen").classList.add("hidden");
       document.getElementById("login-screen").classList.remove("hidden");
     }
@@ -657,7 +655,7 @@
 
         const grid = document.getElementById("metrics-grid");
         grid.innerHTML = data.cards.map(c => `
-          <div class="card ${c.modal ? 'card-clickable' : ''}" ${c.modal === 'fear' ? 'onclick="openFearModal()"' : ''}>
+          <div class="card ${c.modal ? 'card-clickable' : ''}" ${c.modal ? `onclick="openChartModal('${c.modal}')"` : ''}>
             <div class="metric-head">
               <span class="metric-name">${c.title}</span>
               <span class="metric-val" style="color: ${(COLOR_MAP[c.color] || COLOR_MAP.blue).hex}">${c.value}</span>
@@ -694,69 +692,186 @@
       }
     }
 
-    function openFearModal() {
-      if (!GLOBAL_DATA || !GLOBAL_DATA.fear_history) return;
-      document.getElementById("fear-modal").classList.remove("hidden");
-      renderFearChart(CURRENT_FEAR_DAYS);
+    function openChartModal(type) {
+      if (!GLOBAL_DATA || !GLOBAL_DATA.history_3y) return;
+      CURRENT_MODAL_TYPE = type;
+      document.getElementById("chart-modal").classList.remove("hidden");
+      renderModalChart(CURRENT_MODAL_TYPE, CURRENT_RANGE_DAYS);
     }
 
-    function closeFearModal() {
-      document.getElementById("fear-modal").classList.add("hidden");
+    function closeChartModal() {
+      document.getElementById("chart-modal").classList.add("hidden");
     }
 
-    document.getElementById("close-fear-modal").addEventListener("click", closeFearModal);
-    document.getElementById("fear-modal").addEventListener("click", (e) => {
-      if (e.target.id === "fear-modal") closeFearModal();
+    document.getElementById("close-chart-modal").addEventListener("click", closeChartModal);
+    document.getElementById("chart-modal").addEventListener("click", (e) => {
+      if (e.target.id === "chart-modal") closeChartModal();
     });
 
-    document.getElementById("fear-range-tabs").addEventListener("click", (e) => {
+    document.getElementById("chart-range-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".range-tab");
       if (!btn) return;
       document.querySelectorAll(".range-tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      CURRENT_FEAR_DAYS = parseInt(btn.dataset.days, 10);
-      renderFearChart(CURRENT_FEAR_DAYS);
+      CURRENT_RANGE_DAYS = parseInt(btn.dataset.days, 10);
+      renderModalChart(CURRENT_MODAL_TYPE, CURRENT_RANGE_DAYS);
     });
 
-    function renderFearChart(days) {
-      const fh = GLOBAL_DATA.fear_history;
-      const total = fh.dates.length;
+    function renderModalChart(type, days) {
+      const h = GLOBAL_DATA.history_3y;
+      const total = h.dates.length;
       const start = Math.max(0, total - days);
-      const dates = fh.dates.slice(start);
-      const vxn = fh.vxn.slice(start);
-      const vix = fh.vix.slice(start);
-      const qqq = fh.qqq.slice(start);
-
+      const dates = h.dates.slice(start);
       const n = dates.length;
-      const allVals = vxn.concat(vix);
-      const minVal = Math.floor(Math.min(...allVals) * 0.9);
-      const maxVal = Math.ceil(Math.max(...allVals) * 1.08);
-      const valSpan = Math.max(maxVal - minVal, 1);
+      const qqq = h.qqq.slice(start);
+
+      let title = "", sub = "", primary = [], secondary = [], primaryColor = "#3b82f6", secondaryColor = "#f59e0b";
+      let primaryLabel = "", secondaryLabel = "", statsHtml = "", tooltipBuilder = null;
+
+      if (type === "trend") {
+        title = "纳指大趋势走势（QQQ vs 200日牛熊线）";
+        sub = "价格在 200 日均线上方通常代表中长期多头趋势，跌破则需警惕结构转弱";
+        primary = qqq;
+        secondary = h.sma200.slice(start);
+        primaryColor = "#10b981";
+        secondaryColor = "#f59e0b";
+        primaryLabel = "QQQ 收盘价";
+        secondaryLabel = "200 日牛熊线";
+
+        const latest = primary[n - 1], first = primary[0], smaNow = secondary[n - 1];
+        const chg = ((latest / first) - 1) * 100;
+        const dev = smaNow ? ((latest / smaNow) - 1) * 100 : 0;
+        statsHtml = `
+          <div class="stat-mini"><div class="stat-mini-label">最新 QQQ</div><div class="stat-mini-val" style="color:${primaryColor}">$${latest.toFixed(2)}</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间最高 / 最低</div><div class="stat-mini-val">$${Math.max(...primary).toFixed(0)} / $${Math.min(...primary).toFixed(0)}</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间累计涨跌</div><div class="stat-mini-val" style="color:${chg >= 0 ? '#10b981' : '#ef4444'}">${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">偏离 200 日牛熊线</div><div class="stat-mini-val">${dev >= 0 ? '+' : ''}${dev.toFixed(1)}%</div></div>
+        `;
+        tooltipBuilder = (i) => `
+          <div><strong>${dates[i]}</strong></div>
+          <div style="color:${primaryColor}">QQQ 收盘: <strong>$${primary[i].toFixed(2)}</strong></div>
+          <div style="color:${secondaryColor}">200日牛熊线: ${secondary[i] !== null ? '$' + secondary[i].toFixed(2) : '--'}</div>
+        `;
+      } else if (type === "sox") {
+        title = "费城半导体指数走势（^SOX vs 60日均线）";
+        sub = "半导体是纳指最核心的先行风向标，强于大盘时往往带动科技股上行";
+        primary = h.sox.slice(start);
+        secondary = h.sox_sma60.slice(start);
+        primaryColor = "#a855f7";
+        secondaryColor = "#60a5fa";
+        primaryLabel = "费城半导体 (^SOX)";
+        secondaryLabel = "60 日趋势线";
+
+        const latest = primary[n - 1], first = primary[0], smaNow = secondary[n - 1];
+        const chg = ((latest / first) - 1) * 100;
+        const dev = smaNow ? ((latest / smaNow) - 1) * 100 : 0;
+        statsHtml = `
+          <div class="stat-mini"><div class="stat-mini-label">最新指数点位</div><div class="stat-mini-val" style="color:${primaryColor}">${latest.toFixed(0)}</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间最高 / 最低</div><div class="stat-mini-val">${Math.max(...primary).toFixed(0)} / ${Math.min(...primary).toFixed(0)}</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间累计涨跌</div><div class="stat-mini-val" style="color:${chg >= 0 ? '#10b981' : '#ef4444'}">${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">偏离 60 日均线</div><div class="stat-mini-val">${dev >= 0 ? '+' : ''}${dev.toFixed(1)}%</div></div>
+        `;
+        tooltipBuilder = (i) => `
+          <div><strong>${dates[i]}</strong></div>
+          <div style="color:${primaryColor}">^SOX 点位: <strong>${primary[i].toFixed(2)}</strong></div>
+          <div style="color:${secondaryColor}">60日均线: ${secondary[i] !== null ? secondary[i].toFixed(2) : '--'}</div>
+          <div style="color:#9ca3af">同期 QQQ: $${qqq[i].toFixed(2)}</div>
+        `;
+      } else if (type === "hedge") {
+        title = "机构避险资金动向（VIXY 20日量比）";
+        sub = "衡量大资金抢购短期恐慌保险的急迫程度，量比超过 1.5x 代表避险情绪显著升温";
+        primary = h.vixy_vr.slice(start);
+        secondary = new Array(n).fill(1.5);
+        const vixyClose = h.vixy_close.slice(start);
+        primaryColor = "#ef4444";
+        secondaryColor = "#f59e0b";
+        primaryLabel = "VIXY 20日量比";
+        secondaryLabel = "1.5x 避险警戒线";
+
+        const latest = primary[n - 1];
+        const maxVr = Math.max(...primary);
+        const surgeDays = primary.filter(v => v >= 1.5).length;
+        statsHtml = `
+          <div class="stat-mini"><div class="stat-mini-label">最新 VIXY 量比</div><div class="stat-mini-val" style="color:${primaryColor}">${latest.toFixed(2)}x</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间峰值量比</div><div class="stat-mini-val">${maxVr.toFixed(2)}x</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">高避险天数 (≥1.5x)</div><div class="stat-mini-val">${surgeDays} 天</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">最新 VIXY 价格</div><div class="stat-mini-val">$${vixyClose[n - 1].toFixed(2)}</div></div>
+        `;
+        tooltipBuilder = (i) => `
+          <div><strong>${dates[i]}</strong></div>
+          <div style="color:${primaryColor}">VIXY 量比: <strong>${primary[i].toFixed(2)}x</strong></div>
+          <div style="color:#cbd5e1">VIXY 收盘: $${vixyClose[i].toFixed(2)}</div>
+          <div style="color:#9ca3af">同期 QQQ: $${qqq[i].toFixed(2)}</div>
+        `;
+      } else {
+        title = "恐慌指数历史走势（^VXN vs ^VIX）";
+        sub = "纳指恐慌指数 (^VXN) vs 标普恐慌指数 (^VIX) —— 数值越高代表市场越紧张";
+        primary = h.vxn.slice(start);
+        secondary = h.vix.slice(start);
+        primaryColor = "#f59e0b";
+        secondaryColor = "#60a5fa";
+        primaryLabel = "纳指恐慌 (^VXN)";
+        secondaryLabel = "标普恐慌 (^VIX)";
+
+        const latest = primary[n - 1];
+        const pctRank = (primary.filter(v => v <= latest).length / n) * 100;
+        statsHtml = `
+          <div class="stat-mini"><div class="stat-mini-label">最新 VXN 点位</div><div class="stat-mini-val" style="color:${primaryColor}">${latest.toFixed(2)}</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间最高 / 最低</div><div class="stat-mini-val">${Math.max(...primary).toFixed(1)} / ${Math.min(...primary).toFixed(1)}</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">区间历史分位</div><div class="stat-mini-val">高于 ${pctRank.toFixed(0)}% 交易日</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">最新 VIX 对照</div><div class="stat-mini-val" style="color:${secondaryColor}">${secondary[n - 1].toFixed(2)}</div></div>
+        `;
+        tooltipBuilder = (i) => `
+          <div><strong>${dates[i]}</strong></div>
+          <div style="color:${primaryColor}">纳指恐慌 (VXN): <strong>${primary[i].toFixed(2)}</strong></div>
+          <div style="color:${secondaryColor}">标普恐慌 (VIX): ${secondary[i].toFixed(2)}</div>
+          <div style="color:#9ca3af">QQQ 收盘: $${qqq[i].toFixed(2)}</div>
+        `;
+      }
+
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-sub").textContent = sub;
+      document.getElementById("modal-legend").innerHTML = `
+        <span><i class="dot" style="background:${primaryColor}"></i>${primaryLabel}</span>
+        <span><i class="dot" style="background:${secondaryColor}"></i>${secondaryLabel}</span>
+      `;
+      document.getElementById("modal-stats").innerHTML = statsHtml;
+
+      const validNums = primary.concat(secondary).filter(v => v !== null && !Number.isNaN(v));
+      const minVal = Math.min(...validNums) * 0.94;
+      const maxVal = Math.max(...validNums) * 1.06;
+      const valSpan = Math.max(maxVal - minVal, 0.5);
 
       const W = 800, H = 300;
-      const padL = 44, padR = 16, padT = 20, padB = 34;
+      const padL = 52, padR = 16, padT = 20, padB = 34;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
       const xOf = (i) => padL + (i / Math.max(n - 1, 1)) * plotW;
       const yOf = (v) => padT + (1 - (v - minVal) / valSpan) * plotH;
 
-      const buildPath = (arr) => arr.map((v, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
+      const buildPath = (arr) => {
+        let d = "";
+        for (let i = 0; i < arr.length; i++) {
+          if (arr[i] === null || Number.isNaN(arr[i])) continue;
+          d += `${d === "" ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(arr[i]).toFixed(1)} `;
+        }
+        return d;
+      };
 
-      const vxnPath = buildPath(vxn);
-      const vixPath = buildPath(vix);
-      const vxnArea = `${vxnPath} L ${xOf(n - 1).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${xOf(0).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+      const pPath = buildPath(primary);
+      const sPath = buildPath(secondary);
+      const areaPath = `${pPath} L ${xOf(n - 1).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${xOf(0).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
 
-      // 网格线 (4条)
       let gridHtml = "";
       for (let k = 0; k <= 4; k++) {
         const val = minVal + (valSpan * k) / 4;
         const y = yOf(val).toFixed(1);
+        const label = val >= 1000 ? val.toFixed(0) : (val < 10 ? val.toFixed(1) : val.toFixed(0));
         gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1f2937" stroke-dasharray="3,3" />`;
-        gridHtml += `<text x="${padL - 8}" y="${Number(y) + 4}" fill="#6b7280" font-size="11" text-anchor="end">${val.toFixed(0)}</text>`;
+        gridHtml += `<text x="${padL - 8}" y="${Number(y) + 4}" fill="#6b7280" font-size="11" text-anchor="end">${label}</text>`;
       }
 
-      // X轴日期刻度
       const tickIdx = [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1];
       let xTicksHtml = tickIdx.map(i => {
         const x = xOf(i).toFixed(1);
@@ -764,51 +879,24 @@
         return `<text x="${x}" y="${H - 10}" fill="#6b7280" font-size="11" text-anchor="${anchor}">${dates[i]}</text>`;
       }).join("");
 
-      const svg = document.getElementById("fear-svg");
+      const svg = document.getElementById("modal-svg");
       svg.innerHTML = `
         <defs>
-          <linearGradient id="vxnGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32" />
-            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0" />
+          <linearGradient id="modalAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${primaryColor}" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="${primaryColor}" stop-opacity="0.0" />
           </linearGradient>
         </defs>
         ${gridHtml}
         ${xTicksHtml}
-        <path d="${vxnArea}" fill="url(#vxnGrad)" />
-        <path d="${vixPath}" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.85" />
-        <path d="${vxnPath}" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+        <path d="${areaPath}" fill="url(#modalAreaGrad)" />
+        <path d="${sPath}" fill="none" stroke="${secondaryColor}" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.85" />
+        <path d="${pPath}" fill="none" stroke="${primaryColor}" stroke-width="2.2" />
         <line id="crosshair-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3" visibility="hidden" />
-        <circle id="crosshair-dot" cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" visibility="hidden" />
+        <circle id="crosshair-dot" cx="0" cy="0" r="4.5" fill="${primaryColor}" stroke="#fff" stroke-width="1.5" visibility="hidden" />
       `;
 
-      // 统计卡片
-      const latestVxn = vxn[n - 1];
-      const maxVxn = Math.max(...vxn);
-      const minVxn = Math.min(...vxn);
-      const belowCount = vxn.filter(v => v <= latestVxn).length;
-      const pctRank = (belowCount / n) * 100;
-
-      document.getElementById("fear-stats").innerHTML = `
-        <div class="stat-mini">
-          <div class="stat-mini-label">最新 VXN 点位</div>
-          <div class="stat-mini-val" style="color:#f59e0b">${latestVxn.toFixed(2)}</div>
-        </div>
-        <div class="stat-mini">
-          <div class="stat-mini-label">区间最高 / 最低</div>
-          <div class="stat-mini-val">${maxVxn.toFixed(1)} / ${minVxn.toFixed(1)}</div>
-        </div>
-        <div class="stat-mini">
-          <div class="stat-mini-label">区间历史分位</div>
-          <div class="stat-mini-val">高于 ${pctRank.toFixed(0)}% 交易日</div>
-        </div>
-        <div class="stat-mini">
-          <div class="stat-mini-label">最新 VIX 对照</div>
-          <div class="stat-mini-val" style="color:#60a5fa">${vix[n - 1].toFixed(2)}</div>
-        </div>
-      `;
-
-      // 悬停/触摸交互
-      const tip = document.getElementById("fear-tooltip");
+      const tip = document.getElementById("chart-tooltip");
       const chLine = document.getElementById("crosshair-line");
       const chDot = document.getElementById("crosshair-dot");
 
@@ -818,7 +906,7 @@
         const ratio = Math.min(Math.max((relX - padL) / plotW, 0), 1);
         const idx = Math.round(ratio * (n - 1));
         const cx = xOf(idx);
-        const cy = yOf(vxn[idx]);
+        const cy = yOf(primary[idx]);
 
         chLine.setAttribute("x1", cx);
         chLine.setAttribute("x2", cx);
@@ -828,12 +916,7 @@
         chDot.setAttribute("visibility", "visible");
 
         tip.style.display = "block";
-        tip.innerHTML = `
-          <div><strong>${dates[idx]}</strong></div>
-          <div style="color:#f59e0b">纳指恐慌 (VXN): <strong>${vxn[idx].toFixed(2)}</strong></div>
-          <div style="color:#60a5fa">标普恐慌 (VIX): ${vix[idx].toFixed(2)}</div>
-          <div style="color:#9ca3af">QQQ 收盘: $${qqq[idx].toFixed(2)}</div>
-        `;
+        tip.innerHTML = tooltipBuilder(idx);
       }
 
       svg.onmousemove = (e) => updateHover(e.clientX);
