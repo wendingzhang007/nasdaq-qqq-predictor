@@ -1,0 +1,7 @@
+yfinance
+lightgbm
+pandas
+numpy
+scikit-learn
+pandas_market_calendars
+requests
