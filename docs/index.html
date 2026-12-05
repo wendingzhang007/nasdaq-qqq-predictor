@@ -417,6 +417,104 @@
     }
     .stat-mini-label { font-size: 0.76rem; color: var(--muted); }
     .stat-mini-val { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+
+    /* Top Navigation Menu */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid #1e293b;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover { color: var(--text); border-color: #334155; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    /* AI US Stocks Module */
+    .ai-summary-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(17, 24, 39, 0.95));
+      border: 1px solid #263244;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .ai-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .ai-grid { grid-template-columns: 1fr; }
+    }
+    .ai-stock-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ai-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .ai-ticker { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .ai-name { font-size: 0.8rem; color: var(--muted); }
+    .ai-score-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .ai-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .ai-kpi-label { font-size: 0.72rem; color: var(--muted); }
+    .ai-kpi-val { font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+    .ai-thesis { font-size: 0.92rem; color: #e5e7eb; line-height: 1.55; }
+    .ai-tech { font-size: 0.84rem; color: var(--muted); }
+    .ai-list {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ai-list li::before { content: "• "; color: #60a5fa; font-weight: 700; }
+    .ai-list.risk li::before { color: #f87171; }
   </style>
 </head>
 <body>
@@ -461,6 +559,12 @@
         </div>
       </header>
 
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="qqq" type="button">纳指 QQQ 盘前信号</button>
+        <button class="nav-tab" data-tab="ai" type="button">AI 美股自选研报</button>
+      </nav>
+
+      <div id="view-qqq">
       <div class="hero-grid">
         <div class="card gauge-card">
           <div class="gauge-wrap">
@@ -519,6 +623,18 @@
         <span><strong>40% 以下：</strong>风险升温，建议减半仓</span>
         <span><strong>35% 以下：</strong>高危预警，建议空仓避险</span>
       </div>
+      </div><!-- /view-qqq -->
+
+      <div id="view-ai" class="hidden">
+        <div class="ai-summary-card">
+          <div class="ai-summary-top">
+            <span style="font-weight: 700; font-size: 1rem;">AI 美股自选每日投研简报</span>
+            <span class="meta-badge" id="ai-updated-at">等待加载...</span>
+          </div>
+          <p class="action-desc" id="ai-market-summary">正在读取最新 AI 美股分析数据...</p>
+        </div>
+        <div class="ai-grid" id="ai-stocks-grid"></div>
+      </div><!-- /view-ai -->
     </div>
   </div>
 
@@ -571,7 +687,18 @@
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("dashboard-screen").classList.remove("hidden");
       loadDashboard();
+      loadAiStocks();
     }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("view-qqq").classList.toggle("hidden", tab !== "qqq");
+        document.getElementById("view-ai").classList.toggle("hidden", tab !== "ai");
+      });
+    });
 
     function lockDashboard() {
       localStorage.removeItem(STORAGE_KEY);
@@ -689,6 +816,48 @@
       } catch (e) {
         document.getElementById("action-title").textContent = "数据加载失败，请稍后刷新";
         console.error(e);
+      }
+    }
+
+    async function loadAiStocks() {
+      const summaryEl = document.getElementById("ai-market-summary");
+      const gridEl = document.getElementById("ai-stocks-grid");
+      try {
+        const res = await fetch("./ai_stocks.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        document.getElementById("ai-updated-at").textContent = `美股收盘 ${data.market_date} · 更新 ${data.updated_at_bj} (${data.model_used})`;
+        summaryEl.textContent = data.market_summary || "暂无市场总结";
+        gridEl.innerHTML = (data.stocks || []).map(s => {
+          const col = COLOR_MAP[s.signal_color] || COLOR_MAP.amber;
+          const chgCls = s.change_1d_pct >= 0 ? "tag-up" : "tag-down";
+          const cats = (s.catalysts || []).map(c => `<li>${c}</li>`).join("");
+          const risks = (s.risks || []).map(r => `<li>${r}</li>`).join("");
+          return `
+            <div class="card ai-stock-card">
+              <div class="ai-card-head">
+                <div>
+                  <div class="ai-ticker">${s.symbol} <span class="ai-name">${s.name || ""}</span></div>
+                  <span class="pill" style="color:${col.hex}; background:${col.bg}; margin-top:6px;">${s.signal}</span>
+                </div>
+                <div class="ai-score-badge">AI 评分 ${s.score}/100</div>
+              </div>
+              <div class="ai-kpi-row">
+                <div><div class="ai-kpi-label">最新价</div><div class="ai-kpi-val">$${Number(s.price).toFixed(2)}</div></div>
+                <div><div class="ai-kpi-label">日涨跌</div><div class="ai-kpi-val ${chgCls}">${s.change_1d_pct >= 0 ? "+" : ""}${Number(s.change_1d_pct).toFixed(2)}%</div></div>
+                <div><div class="ai-kpi-label">52W 回撤</div><div class="ai-kpi-val">${Number(s.drawdown_52w_pct).toFixed(1)}%</div></div>
+                <div><div class="ai-kpi-label">RSI(14)</div><div class="ai-kpi-val">${s.rsi14 ?? "--"}</div></div>
+              </div>
+              <div class="ai-thesis">${s.summary || ""}</div>
+              <div class="ai-tech"><strong>技术面：</strong>${s.technical_view || ""}</div>
+              ${cats ? `<ul class="ai-list">${cats}</ul>` : ""}
+              ${risks ? `<ul class="ai-list risk">${risks}</ul>` : ""}
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        summaryEl.textContent = "尚未生成 AI 美股自选数据，请在 GitHub Actions 中运行 Daily AI US Stock Research 工作流。";
+        gridEl.innerHTML = "";
       }
     }
 
