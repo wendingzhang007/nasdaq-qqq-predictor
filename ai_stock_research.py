@@ -121,28 +121,35 @@ def call_gemini(api_key: str, contexts: list[dict]) -> tuple[dict, str]:
         f"标的实时数据：\n{json.dumps(contexts, ensure_ascii=False, indent=2)}"
     )
 
-    models = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    models = ["gemini-2.5-flash", "gemini-2.5-pro"]
+    endpoints = []
+    if api_key.startswith("AQ."):
+        for m in models:
+            endpoints.append((
+                f"vertex:{m}",
+                f"https://aiplatform.googleapis.com/v1/publishers/google/models/{m}:generateContent?key={api_key}",
+                {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}},
+            ))
+    for m in models:
+        endpoints.append((
+            f"aistudio:{m}",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}",
+            {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}},
+        ))
+
     last_err = None
-    for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "temperature": 0.3,
-                "responseMimeType": "application/json",
-            },
-        }
+    for label, url, payload in endpoints:
         try:
             resp = requests.post(url, json=payload, timeout=90)
             if resp.status_code == 200:
                 data = resp.json()
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
                 parsed = json.loads(text)
-                return parsed, model
-            last_err = f"{model} HTTP {resp.status_code}: {resp.text[:300]}"
+                return parsed, label
+            last_err = f"{label} HTTP {resp.status_code}: {resp.text[:300]}"
             print(f"[WARN] {last_err}")
         except Exception as e:
-            last_err = f"{model} exception: {e}"
+            last_err = f"{label} exception: {e}"
             print(f"[WARN] {last_err}")
         time.sleep(1)
 
