@@ -330,13 +330,23 @@ def main():
         hedge_desc = f"资金避险意愿不高（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
         hedge_color = "green"
 
-    # 4. 提取近 3 年（约 756 个交易日）恐慌指数历史走势
-    fear_slice = raw_df.iloc[-756:]
-    fear_history = {
-        "dates": [d.strftime("%Y-%m-%d") for d in fear_slice.index],
-        "vxn": [round(float(x), 2) for x in fear_slice["vxn"]],
-        "vix": [round(float(x), 2) for x in fear_slice["vix"]],
-        "qqq": [round(float(x), 2) for x in fear_slice["qqq_close"]],
+    # 4. 提取近 3 年（约 756 个交易日）全指标历史走势
+    sma_200_series = raw_df["qqq_close"].rolling(200).mean()
+    sox_sma60_series = raw_df["sox"].rolling(60).mean()
+    vixy_vr_series = feat_df["vixy_vol_ratio_20"]
+
+    slice_3y = raw_df.iloc[-756:]
+    idx_3y = slice_3y.index
+    history_3y = {
+        "dates": [d.strftime("%Y-%m-%d") for d in idx_3y],
+        "qqq": [round(float(x), 2) for x in slice_3y["qqq_close"]],
+        "sma200": [round(float(x), 2) if pd.notna(x) else None for x in sma_200_series.loc[idx_3y]],
+        "sox": [round(float(x), 2) for x in slice_3y["sox"]],
+        "sox_sma60": [round(float(x), 2) if pd.notna(x) else None for x in sox_sma60_series.loc[idx_3y]],
+        "vxn": [round(float(x), 2) for x in slice_3y["vxn"]],
+        "vix": [round(float(x), 2) for x in slice_3y["vix"]],
+        "vixy_vr": [round(float(x), 2) if pd.notna(x) else 1.0 for x in vixy_vr_series.loc[idx_3y]],
+        "vixy_close": [round(float(x), 2) for x in slice_3y["vixy_close"]],
     }
 
     # 5. 保存看板数据到 docs/data.json
@@ -357,12 +367,16 @@ def main():
                 "value": f"${qqq_close:.2f} ({qqq_last_chg:+.2f}%)",
                 "explain": trend_desc,
                 "color": trend_color,
+                "action_hint": "点击查看 3 年历史走势 →",
+                "modal": "trend",
             },
             {
                 "title": "费城半导体风向 (^SOX)",
                 "value": f"{sox_close:,.0f} ({sox_last_chg:+.2f}%)",
                 "explain": sox_mood,
                 "color": sox_color,
+                "action_hint": "点击查看 3 年历史走势 →",
+                "modal": "sox",
             },
             {
                 "title": "市场恐慌程度 (VXN)",
@@ -377,9 +391,11 @@ def main():
                 "value": f"量比 {vixy_vol_ratio:.2f}x",
                 "explain": hedge_desc,
                 "color": hedge_color,
+                "action_hint": "点击查看 3 年历史走势 →",
+                "modal": "hedge",
             },
         ],
-        "fear_history": fear_history,
+        "history_3y": history_3y,
         "recent_summary": f"近 {evaluated} 个已收盘交易日方向命中 {hits}/{evaluated} ({hits / evaluated:.1%})",
         "recent_history": recent_history,
     }
