@@ -22,8 +22,96 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 16px 48px;
+      min-height: 100vh;
     }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 60%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid #263244;
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .lock-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #60a5fa;
+    }
+    .login-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
+    .login-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .input-group { text-align: left; margin-bottom: 14px; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus { border-color: var(--blue); }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .remember-row input { accent-color: var(--blue); cursor: pointer; }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .login-btn:hover { opacity: 0.94; }
+    .login-btn:active { transform: scale(0.99); }
+    .error-msg {
+      color: #f87171;
+      font-size: 0.83rem;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+
+    /* Dashboard */
+    .hidden { display: none !important; }
+    .dashboard-body { padding: 20px 16px 48px; }
     .container { max-width: 980px; margin: 0 auto; }
     header {
       display: flex;
@@ -37,6 +125,12 @@
     }
     h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .meta-badge {
       background: #1e293b;
       color: #cbd5e1;
@@ -45,8 +139,18 @@
       font-size: 0.8rem;
       border: 1px solid #334155;
     }
+    .lock-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lock-btn:hover { color: #f87171; border-color: #f87171; }
 
-    /* Hero Gauge + Action Card */
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
@@ -111,7 +215,6 @@
     .futures-label { color: var(--muted); font-size: 0.85rem; }
     .futures-val { font-weight: 600; font-size: 0.95rem; }
 
-    /* 4 Indicator Cards */
     .section-title {
       font-size: 1.05rem;
       font-weight: 600;
@@ -136,7 +239,6 @@
     .metric-val { font-size: 1.15rem; font-weight: 700; }
     .metric-explain { color: #d1d5db; font-size: 0.88rem; }
 
-    /* History Table */
     .table-card { padding: 0; overflow: hidden; }
     .table-header {
       padding: 16px 20px;
@@ -177,76 +279,172 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>纳指 (QQQ) 盘前决策看板</h1>
-        <div class="subtitle">基于 LightGBM + 短期恐慌 VIXY + 费城半导体指数的每日量化辅助系统</div>
-      </div>
-      <div class="meta-badge" id="updated-at">加载最新数据中...</div>
-    </header>
 
-    <div class="hero-grid">
-      <div class="card gauge-card">
-        <div class="gauge-wrap">
-          <svg viewBox="0 0 220 120" width="220" height="120">
-            <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#1f2937" stroke-width="18" stroke-linecap="round" />
-            <path id="gauge-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linecap="round"
-                  stroke-dasharray="282.74" stroke-dashoffset="282.74" style="transition: stroke-dashoffset 0.8s ease, stroke 0.4s ease;" />
-          </svg>
-          <div class="gauge-value" id="prob-val">--%</div>
+  <!-- 登录锁屏界面 -->
+  <div id="login-screen" class="login-wrap">
+    <div id="login-card" class="login-card">
+      <div class="lock-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="login-title">纳指 (QQQ) 盘前决策看板</div>
+      <div class="login-sub">请输入专属访问密码以查看今日信号与复盘</div>
+
+      <form id="login-form">
+        <div class="input-group">
+          <input id="pwd-input" type="password" placeholder="请输入访问密码" autocomplete="current-password" required />
         </div>
-        <div class="gauge-label" id="base-date-label">预测下一交易日上涨概率</div>
-      </div>
+        <label class="remember-row">
+          <input id="remember-chk" type="checkbox" checked />
+          <span>7 天内免重复输入</span>
+        </label>
+        <button type="submit" class="login-btn">解锁进入看板</button>
+        <div id="error-msg" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
 
-      <div class="card action-card">
+  <!-- 主看板内容（未验证前隐藏且不加载数据） -->
+  <div id="dashboard-screen" class="dashboard-body hidden">
+    <div class="container">
+      <header>
         <div>
-          <span class="pill" id="signal-pill">--</span>
-          <div class="action-title" id="action-title">正在读取模型建议...</div>
-          <p class="action-desc" id="action-desc"></p>
+          <h1>纳指 (QQQ) 盘前决策看板</h1>
+          <div class="subtitle">基于 LightGBM + 短期恐慌 VIXY + 费城半导体指数的每日量化辅助系统</div>
         </div>
-        <div class="futures-box">
-          <span class="futures-label">盘前纳指期货 (NQ=F) 实时表现</span>
-          <span class="futures-val" id="futures-val">--</span>
+        <div class="header-actions">
+          <div class="meta-badge" id="updated-at">加载最新数据中...</div>
+          <button id="lock-btn" class="lock-btn" type="button">锁定页面</button>
+        </div>
+      </header>
+
+      <div class="hero-grid">
+        <div class="card gauge-card">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 220 120" width="220" height="120">
+              <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#1f2937" stroke-width="18" stroke-linecap="round" />
+              <path id="gauge-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linecap="round"
+                    stroke-dasharray="282.74" stroke-dashoffset="282.74" style="transition: stroke-dashoffset 0.8s ease, stroke 0.4s ease;" />
+            </svg>
+            <div class="gauge-value" id="prob-val">--%</div>
+          </div>
+          <div class="gauge-label" id="base-date-label">预测下一交易日上涨概率</div>
+        </div>
+
+        <div class="card action-card">
+          <div>
+            <span class="pill" id="signal-pill">--</span>
+            <div class="action-title" id="action-title">正在读取模型建议...</div>
+            <p class="action-desc" id="action-desc"></p>
+          </div>
+          <div class="futures-box">
+            <span class="futures-label">盘前纳指期货 (NQ=F) 实时表现</span>
+            <span class="futures-val" id="futures-val">--</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="section-title">为什么这样判断？（核心因子拆解）</div>
-    <div class="metrics-grid" id="metrics-grid"></div>
+      <div class="section-title">为什么这样判断？（核心因子拆解）</div>
+      <div class="metrics-grid" id="metrics-grid"></div>
 
-    <div class="section-title">近期每日预测与实盘对比</div>
-    <div class="card table-card">
-      <div class="table-header">
-        <span style="font-weight: 600; font-size: 0.95rem;">最近 20 个交易日模型信号复盘</span>
-        <span style="color: var(--muted); font-size: 0.84rem;" id="recent-summary">--</span>
+      <div class="section-title">近期每日预测与实盘对比</div>
+      <div class="card table-card">
+        <div class="table-header">
+          <span style="font-weight: 600; font-size: 0.95rem;">最近 20 个交易日模型信号复盘</span>
+          <span style="color: var(--muted); font-size: 0.84rem;" id="recent-summary">--</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>信号基准日</th>
+                <th>QQQ 收盘</th>
+                <th>预测上涨概率</th>
+                <th>模型操作建议</th>
+                <th>次日真实涨跌</th>
+                <th>方向评估</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>信号基准日</th>
-              <th>QQQ 收盘</th>
-              <th>预测上涨概率</th>
-              <th>模型操作建议</th>
-              <th>次日真实涨跌</th>
-              <th>方向评估</th>
-            </tr>
-          </thead>
-          <tbody id="history-tbody"></tbody>
-        </table>
-      </div>
-    </div>
 
-    <div class="legend">
-      <span><strong>55% 以上：</strong>胜率占优，积极持有</span>
-      <span><strong>40% – 55%：</strong>正常震荡，默认持有</span>
-      <span><strong>40% 以下：</strong>风险升温，建议减半仓</span>
-      <span><strong>35% 以下：</strong>高危预警，建议空仓避险</span>
+      <div class="legend">
+        <span><strong>55% 以上：</strong>胜率占优，积极持有</span>
+        <span><strong>40% – 55%：</strong>正常震荡，默认持有</span>
+        <span><strong>40% 以下：</strong>风险升温，建议减半仓</span>
+        <span><strong>35% 以下：</strong>高危预警，建议空仓避险</span>
+      </div>
     </div>
   </div>
 
   <script>
+    // 密码 SHA-256 哈希（不直接暴露明文密码）
+    const PASS_HASH = "60204b2add59f084eca75ac1991f0692153bc6a68b0d39551c0abbfe95460824";
+    const STORAGE_KEY = "qqq_dashboard_auth_v1";
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(text);
+      const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hashBuf))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function showDashboard() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("dashboard-screen").classList.remove("hidden");
+      loadDashboard();
+    }
+
+    function lockDashboard() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("pwd-input").value = "";
+      document.getElementById("error-msg").textContent = "";
+      document.getElementById("dashboard-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    }
+
+    // 检查本地缓存是否已解锁且未过期
+    (function checkSession() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.hash === PASS_HASH && Date.now() < saved.exp) {
+          showDashboard();
+        }
+      } catch (_) {}
+    })();
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputVal = document.getElementById("pwd-input").value;
+      const errEl = document.getElementById("error-msg");
+      const cardEl = document.getElementById("login-card");
+
+      const h = await sha256(inputVal);
+      if (h === PASS_HASH) {
+        errEl.textContent = "";
+        if (document.getElementById("remember-chk").checked) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            hash: PASS_HASH,
+            exp: Date.now() + SEVEN_DAYS_MS,
+          }));
+        }
+        showDashboard();
+      } else {
+        errEl.textContent = "密码不正确，请重新输入";
+        cardEl.classList.remove("shake");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("shake");
+      }
+    });
+
+    document.getElementById("lock-btn").addEventListener("click", lockDashboard);
+
     const COLOR_MAP = {
       green: { hex: "#10b981", bg: "rgba(16, 185, 129, 0.15)" },
       blue:  { hex: "#3b82f6", bg: "rgba(59, 130, 246, 0.15)" },
@@ -262,10 +460,9 @@
         document.getElementById("updated-at").textContent = `数据更新：${data.updated_at_bj} (北京时间)`;
         document.getElementById("base-date-label").textContent = `基于 ${data.base_date} 收盘数据预测下一交易日`;
 
-        const prob = data.prob_up; // 0 to 1
+        const prob = data.prob_up;
         const color = COLOR_MAP[data.theme_color] || COLOR_MAP.blue;
 
-        // 半圆周长 = pi * 90 = 282.74
         const arc = document.getElementById("gauge-arc");
         arc.style.stroke = color.hex;
         arc.style.strokeDashoffset = 282.74 * (1 - Math.min(Math.max(prob, 0), 1));
@@ -283,7 +480,6 @@
         document.getElementById("action-desc").textContent = data.action_desc;
         document.getElementById("futures-val").textContent = data.nq_futures;
 
-        // 4 个指标卡片
         const grid = document.getElementById("metrics-grid");
         grid.innerHTML = data.cards.map(c => `
           <div class="card">
@@ -295,7 +491,6 @@
           </div>
         `).join("");
 
-        // 历史记录表
         document.getElementById("recent-summary").textContent = data.recent_summary;
         const tbody = document.getElementById("history-tbody");
         tbody.innerHTML = data.recent_history.map(row => {
@@ -322,8 +517,6 @@
         console.error(e);
       }
     }
-
-    loadDashboard();
   </script>
 </body>
 </html>
