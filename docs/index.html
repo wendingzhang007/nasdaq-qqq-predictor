@@ -166,6 +166,24 @@
       border-radius: 16px;
       padding: 20px;
     }
+    .card-clickable {
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    }
+    .card-clickable:hover {
+      border-color: #3b82f6;
+      background: #131c2e;
+      transform: translateY(-1px);
+    }
+    .action-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #60a5fa;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
     .gauge-card {
       display: flex;
       flex-direction: column;
@@ -276,6 +294,129 @@
       gap: 16px;
     }
     .legend span strong { color: #e5e7eb; }
+
+    /* Modal for Fear Index 3-Year Chart */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 860px;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.15rem; font-weight: 700; }
+    .modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .close-btn {
+      background: #1f2937;
+      color: #d1d5db;
+      border: 1px solid #374151;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background: #374151; color: #fff; }
+    .chart-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .range-tabs { display: flex; gap: 6px; }
+    .range-tab {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid #1e293b;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .range-tab.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #3b82f6;
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .chart-box {
+      position: relative;
+      background: #0b1120;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 10px;
+      user-select: none;
+      touch-action: none;
+    }
+    .chart-tooltip {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+      line-height: 1.45;
+    }
+    .fear-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .fear-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-mini {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-mini-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-mini-val { font-size: 1rem; font-weight: 700; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -306,7 +447,7 @@
     </div>
   </div>
 
-  <!-- 主看板内容（未验证前隐藏且不加载数据） -->
+  <!-- 主看板内容 -->
   <div id="dashboard-screen" class="dashboard-body hidden">
     <div class="container">
       <header>
@@ -381,11 +522,44 @@
     </div>
   </div>
 
+  <!-- 恐慌指数 3 年历史走势弹窗 -->
+  <div id="fear-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <div class="modal-title">恐慌指数历史走势（支持近 3 年）</div>
+          <div class="modal-sub">纳指恐慌指数 (^VXN) vs 标普恐慌指数 (^VIX) —— 数值越高代表市场越紧张</div>
+        </div>
+        <button id="close-fear-modal" class="close-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="chart-controls">
+        <div class="range-tabs" id="fear-range-tabs">
+          <button class="range-tab" data-days="63" type="button">近 3 个月</button>
+          <button class="range-tab" data-days="252" type="button">近 1 年</button>
+          <button class="range-tab active" data-days="756" type="button">近 3 年</button>
+        </div>
+        <div class="chart-legend">
+          <span><i class="dot" style="background:#f59e0b"></i>纳指恐慌 (^VXN)</span>
+          <span><i class="dot" style="background:#60a5fa"></i>标普恐慌 (^VIX)</span>
+        </div>
+      </div>
+
+      <div class="chart-box" id="fear-chart-box">
+        <div class="chart-tooltip" id="fear-tooltip"></div>
+        <svg id="fear-svg" viewBox="0 0 800 300" style="width:100%; height:auto; display:block;"></svg>
+      </div>
+
+      <div class="fear-stats" id="fear-stats"></div>
+    </div>
+  </div>
+
   <script>
-    // 密码 SHA-256 哈希（不直接暴露明文密码）
     const PASS_HASH = "60204b2add59f084eca75ac1991f0692153bc6a68b0d39551c0abbfe95460824";
     const STORAGE_KEY = "qqq_dashboard_auth_v1";
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    let GLOBAL_DATA = null;
+    let CURRENT_FEAR_DAYS = 756;
 
     async function sha256(text) {
       const buf = new TextEncoder().encode(text);
@@ -405,11 +579,11 @@
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("pwd-input").value = "";
       document.getElementById("error-msg").textContent = "";
+      document.getElementById("fear-modal").classList.add("hidden");
       document.getElementById("dashboard-screen").classList.add("hidden");
       document.getElementById("login-screen").classList.remove("hidden");
     }
 
-    // 检查本地缓存是否已解锁且未过期
     (function checkSession() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -456,6 +630,7 @@
       try {
         const res = await fetch("./data.json?t=" + Date.now());
         const data = await res.json();
+        GLOBAL_DATA = data;
 
         document.getElementById("updated-at").textContent = `数据更新：${data.updated_at_bj} (北京时间)`;
         document.getElementById("base-date-label").textContent = `基于 ${data.base_date} 收盘数据预测下一交易日`;
@@ -482,12 +657,13 @@
 
         const grid = document.getElementById("metrics-grid");
         grid.innerHTML = data.cards.map(c => `
-          <div class="card">
+          <div class="card ${c.modal ? 'card-clickable' : ''}" ${c.modal === 'fear' ? 'onclick="openFearModal()"' : ''}>
             <div class="metric-head">
               <span class="metric-name">${c.title}</span>
               <span class="metric-val" style="color: ${(COLOR_MAP[c.color] || COLOR_MAP.blue).hex}">${c.value}</span>
             </div>
             <div class="metric-explain">${c.explain}</div>
+            ${c.action_hint ? `<div class="action-hint">${c.action_hint}</div>` : ""}
           </div>
         `).join("");
 
@@ -516,6 +692,159 @@
         document.getElementById("action-title").textContent = "数据加载失败，请稍后刷新";
         console.error(e);
       }
+    }
+
+    function openFearModal() {
+      if (!GLOBAL_DATA || !GLOBAL_DATA.fear_history) return;
+      document.getElementById("fear-modal").classList.remove("hidden");
+      renderFearChart(CURRENT_FEAR_DAYS);
+    }
+
+    function closeFearModal() {
+      document.getElementById("fear-modal").classList.add("hidden");
+    }
+
+    document.getElementById("close-fear-modal").addEventListener("click", closeFearModal);
+    document.getElementById("fear-modal").addEventListener("click", (e) => {
+      if (e.target.id === "fear-modal") closeFearModal();
+    });
+
+    document.getElementById("fear-range-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".range-tab");
+      if (!btn) return;
+      document.querySelectorAll(".range-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      CURRENT_FEAR_DAYS = parseInt(btn.dataset.days, 10);
+      renderFearChart(CURRENT_FEAR_DAYS);
+    });
+
+    function renderFearChart(days) {
+      const fh = GLOBAL_DATA.fear_history;
+      const total = fh.dates.length;
+      const start = Math.max(0, total - days);
+      const dates = fh.dates.slice(start);
+      const vxn = fh.vxn.slice(start);
+      const vix = fh.vix.slice(start);
+      const qqq = fh.qqq.slice(start);
+
+      const n = dates.length;
+      const allVals = vxn.concat(vix);
+      const minVal = Math.floor(Math.min(...allVals) * 0.9);
+      const maxVal = Math.ceil(Math.max(...allVals) * 1.08);
+      const valSpan = Math.max(maxVal - minVal, 1);
+
+      const W = 800, H = 300;
+      const padL = 44, padR = 16, padT = 20, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xOf = (i) => padL + (i / Math.max(n - 1, 1)) * plotW;
+      const yOf = (v) => padT + (1 - (v - minVal) / valSpan) * plotH;
+
+      const buildPath = (arr) => arr.map((v, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
+
+      const vxnPath = buildPath(vxn);
+      const vixPath = buildPath(vix);
+      const vxnArea = `${vxnPath} L ${xOf(n - 1).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${xOf(0).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      // 网格线 (4条)
+      let gridHtml = "";
+      for (let k = 0; k <= 4; k++) {
+        const val = minVal + (valSpan * k) / 4;
+        const y = yOf(val).toFixed(1);
+        gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1f2937" stroke-dasharray="3,3" />`;
+        gridHtml += `<text x="${padL - 8}" y="${Number(y) + 4}" fill="#6b7280" font-size="11" text-anchor="end">${val.toFixed(0)}</text>`;
+      }
+
+      // X轴日期刻度
+      const tickIdx = [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1];
+      let xTicksHtml = tickIdx.map(i => {
+        const x = xOf(i).toFixed(1);
+        const anchor = i === 0 ? "start" : (i === n - 1 ? "end" : "middle");
+        return `<text x="${x}" y="${H - 10}" fill="#6b7280" font-size="11" text-anchor="${anchor}">${dates[i]}</text>`;
+      }).join("");
+
+      const svg = document.getElementById("fear-svg");
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="vxnGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${xTicksHtml}
+        <path d="${vxnArea}" fill="url(#vxnGrad)" />
+        <path d="${vixPath}" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.85" />
+        <path d="${vxnPath}" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+        <line id="crosshair-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3" visibility="hidden" />
+        <circle id="crosshair-dot" cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" visibility="hidden" />
+      `;
+
+      // 统计卡片
+      const latestVxn = vxn[n - 1];
+      const maxVxn = Math.max(...vxn);
+      const minVxn = Math.min(...vxn);
+      const belowCount = vxn.filter(v => v <= latestVxn).length;
+      const pctRank = (belowCount / n) * 100;
+
+      document.getElementById("fear-stats").innerHTML = `
+        <div class="stat-mini">
+          <div class="stat-mini-label">最新 VXN 点位</div>
+          <div class="stat-mini-val" style="color:#f59e0b">${latestVxn.toFixed(2)}</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-label">区间最高 / 最低</div>
+          <div class="stat-mini-val">${maxVxn.toFixed(1)} / ${minVxn.toFixed(1)}</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-label">区间历史分位</div>
+          <div class="stat-mini-val">高于 ${pctRank.toFixed(0)}% 交易日</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-label">最新 VIX 对照</div>
+          <div class="stat-mini-val" style="color:#60a5fa">${vix[n - 1].toFixed(2)}</div>
+        </div>
+      `;
+
+      // 悬停/触摸交互
+      const tip = document.getElementById("fear-tooltip");
+      const chLine = document.getElementById("crosshair-line");
+      const chDot = document.getElementById("crosshair-dot");
+
+      function updateHover(clientX) {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const ratio = Math.min(Math.max((relX - padL) / plotW, 0), 1);
+        const idx = Math.round(ratio * (n - 1));
+        const cx = xOf(idx);
+        const cy = yOf(vxn[idx]);
+
+        chLine.setAttribute("x1", cx);
+        chLine.setAttribute("x2", cx);
+        chLine.setAttribute("visibility", "visible");
+        chDot.setAttribute("cx", cx);
+        chDot.setAttribute("cy", cy);
+        chDot.setAttribute("visibility", "visible");
+
+        tip.style.display = "block";
+        tip.innerHTML = `
+          <div><strong>${dates[idx]}</strong></div>
+          <div style="color:#f59e0b">纳指恐慌 (VXN): <strong>${vxn[idx].toFixed(2)}</strong></div>
+          <div style="color:#60a5fa">标普恐慌 (VIX): ${vix[idx].toFixed(2)}</div>
+          <div style="color:#9ca3af">QQQ 收盘: $${qqq[idx].toFixed(2)}</div>
+        `;
+      }
+
+      svg.onmousemove = (e) => updateHover(e.clientX);
+      svg.ontouchmove = (e) => {
+        if (e.touches && e.touches[0]) updateHover(e.touches[0].clientX);
+      };
+      svg.onmouseleave = () => {
+        tip.style.display = "none";
+        chLine.setAttribute("visibility", "hidden");
+        chDot.setAttribute("visibility", "hidden");
+      };
     }
   </script>
 </body>
