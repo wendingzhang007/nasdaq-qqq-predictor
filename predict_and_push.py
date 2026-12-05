@@ -74,7 +74,7 @@ def compute_rsi(series: pd.Series, window: int = 14) -> pd.Series:
 
 
 def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
-    tickers = ["QQQ", "^VXN", "^VIX", "^TNX", "DX-Y.NYB", "SOXX", "SPY", "VIXY"]
+    tickers = ["QQQ", "^VXN", "^VIX", "^TNX", "DX-Y.NYB", "SOXX", "^SOX", "SPY", "VIXY"]
     raw = yf.download(tickers, period="4y", auto_adjust=True, progress=False, threads=False)
     raw.index = pd.to_datetime(raw.index).tz_localize(None)
 
@@ -87,10 +87,18 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     df["vixy_close"] = raw["Close"]["VIXY"]
     df["vixy_vol"] = raw["Volume"]["VIXY"]
 
-    for col, alias in [("^VXN", "vxn"), ("^VIX", "vix"), ("^TNX", "tnx"), ("DX-Y.NYB", "dxy"), ("SOXX", "soxx"), ("SPY", "spy")]:
+    for col, alias in [
+        ("^VXN", "vxn"),
+        ("^VIX", "vix"),
+        ("^TNX", "tnx"),
+        ("DX-Y.NYB", "dxy"),
+        ("SOXX", "soxx"),
+        ("^SOX", "sox"),
+        ("SPY", "spy"),
+    ]:
         df[alias] = raw["Close"][col].ffill(limit=3)
 
-    df = df.dropna(subset=["qqq_close", "vxn", "vix", "tnx", "dxy", "soxx", "spy", "vixy_close"])
+    df = df.dropna(subset=["qqq_close", "vxn", "vix", "tnx", "dxy", "soxx", "sox", "spy", "vixy_close"])
 
     feat = pd.DataFrame(index=df.index)
     for w in [1, 2, 5, 10, 20]:
@@ -120,6 +128,11 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     feat["dxy_ret_1d"] = df["dxy"].pct_change(1)
     feat["dxy_ret_5d"] = df["dxy"].pct_change(5)
 
+    # 费城半导体指数 (^SOX) 与半导体 ETF (SOXX) 强弱特征
+    feat["sox_ret_1d"] = df["sox"].pct_change(1)
+    feat["sox_ret_5d"] = df["sox"].pct_change(5)
+    feat["sox_rel_1d"] = feat["sox_ret_1d"] - feat["qqq_ret_1d"]
+    feat["sox_rel_5d"] = feat["sox_ret_5d"] - feat["qqq_ret_5d"]
     feat["soxx_rel_1d"] = df["soxx"].pct_change(1) - feat["qqq_ret_1d"]
     feat["soxx_rel_5d"] = df["soxx"].pct_change(5) - feat["qqq_ret_5d"]
     feat["qqq_spy_rel_5d"] = feat["qqq_ret_5d"] - df["spy"].pct_change(5)
@@ -128,6 +141,7 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     feat["day_of_week"] = df.index.dayofweek
     feat["day_of_month"] = df.index.day
 
+    # VIXY 短期恐慌特征
     vixy_ret_1d = df["vixy_close"].pct_change(1)
     vixy_ret_5d = df["vixy_close"].pct_change(5)
     feat["vixy_ret_1d"] = vixy_ret_1d
@@ -201,9 +215,13 @@ def main():
     sma_200 = float(raw_df["qqq_close"].rolling(200).mean().loc[latest_date])
     vxn_pct = float(latest_row["vxn_pct_60"].iloc[0])
     vixy_vol_ratio = float(latest_row["vixy_vol_ratio_20"].iloc[0])
+
+    sox_close = float(raw_df.loc[latest_date, "sox"])
+    sox_last_chg = float(latest_row["sox_ret_1d"].iloc[0]) * 100
+    sox_rel_1d = float(latest_row["sox_rel_1d"].iloc[0]) * 100
+
     nq_futures_str = get_premarket_nq_futures()
 
-    # 1. 操作结论翻译
     if prob_up <= 0.35:
         short_tag = "偏空避险"
         action_text = "建议空仓或大幅减仓（风险信号明显）"
@@ -217,13 +235,18 @@ def main():
         short_tag = "中性正常"
         action_text = "正常持有即可（无明显避险信号）"
 
-    # 2. 大趋势翻译
     if qqq_close >= sma_200:
         trend_desc = f"处于长期上升通道（站稳 200 日牛熊线 ${sma_200:.0f} 上方）"
     else:
         trend_desc = f"处于偏弱下跌通道（已跌破 200 日牛熊线 ${sma_200:.0f}）"
 
-    # 3. 恐慌情绪翻译
+    if sox_rel_1d >= 0.5:
+        sox_mood = "明显跑赢纳指，芯片板块领涨"
+    elif sox_rel_1d <= -0.5:
+        sox_mood = "明显跑输纳指，芯片板块在拖累大盘"
+    else:
+        sox_mood = "与纳指走势基本同步"
+
     if vxn_pct >= 0.80:
         panic_desc = f"高度恐慌（比近 3 个月 {vxn_pct:.0%} 的日子都更紧张，波动极大）"
     elif vxn_pct >= 0.60:
@@ -231,7 +254,6 @@ def main():
     else:
         panic_desc = f"情绪平稳正常（处于近 3 个月较低水平 {vxn_pct:.0%}）"
 
-    # 4. 避险资金动向翻译
     if vixy_vol_ratio >= 1.5:
         hedge_desc = f"大资金正在集中买保险避险（恐慌基金成交量放大到平时的 {vixy_vol_ratio:.1f} 倍）"
     elif vixy_vol_ratio >= 1.1:
@@ -248,8 +270,9 @@ def main():
 ---
 ### 为什么这样判断？
 1. **大趋势状态**：QQQ 昨夜收于 **${qqq_close:.2f}**（{qqq_last_chg:+.2f}%），目前**{trend_desc}**。
-2. **市场恐慌程度**：**{panic_desc}**。
-3. **机构避险动作**：**{hedge_desc}**。
+2. **半导体风向**：费城半导体指数昨夜收于 **{sox_close:,.0f}**（{sox_last_chg:+.2f}%），**{sox_mood}**。
+3. **市场恐慌程度**：**{panic_desc}**。
+4. **机构避险动作**：**{hedge_desc}**。
 
 ---
 > **怎么看这个概率？**
