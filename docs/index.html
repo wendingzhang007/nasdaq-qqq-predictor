@@ -591,7 +591,7 @@
         </div>
       </div>
 
-      <div class="section-title">为什么这样判断？（点击任意卡片可查看 3 年走势图）</div>
+      <div class="section-title">为什么这样判断？（点击任意卡片可查看 10 年走势图）</div>
       <div class="metrics-grid" id="metrics-grid"></div>
 
       <div class="section-title">近期每日预测与实盘对比</div>
@@ -651,9 +651,10 @@
 
       <div class="chart-controls">
         <div class="range-tabs" id="chart-range-tabs">
-          <button class="range-tab" data-days="63" type="button">近 3 个月</button>
           <button class="range-tab" data-days="252" type="button">近 1 年</button>
-          <button class="range-tab active" data-days="756" type="button">近 3 年</button>
+          <button class="range-tab" data-days="756" type="button">近 3 年</button>
+          <button class="range-tab" data-days="1260" type="button">近 5 年</button>
+          <button class="range-tab active" data-days="2520" type="button">近 10 年</button>
         </div>
         <div class="chart-legend" id="modal-legend"></div>
       </div>
@@ -673,7 +674,7 @@
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     let GLOBAL_DATA = null;
     let CURRENT_MODAL_TYPE = "fear";
-    let CURRENT_RANGE_DAYS = 756;
+    let CURRENT_RANGE_DAYS = 2520;
 
     async function sha256(text) {
       const buf = new TextEncoder().encode(text);
@@ -862,7 +863,7 @@
     }
 
     function openChartModal(type) {
-      if (!GLOBAL_DATA || !GLOBAL_DATA.history_3y) return;
+      if (!GLOBAL_DATA || !GLOBAL_DATA.history_10y) return;
       CURRENT_MODAL_TYPE = type;
       document.getElementById("chart-modal").classList.remove("hidden");
       renderModalChart(CURRENT_MODAL_TYPE, CURRENT_RANGE_DAYS);
@@ -887,7 +888,7 @@
     });
 
     function renderModalChart(type, days) {
-      const h = GLOBAL_DATA.history_3y;
+      const h = GLOBAL_DATA.history_10y;
       const total = h.dates.length;
       const start = Math.max(0, total - days);
       const dates = h.dates.slice(start);
