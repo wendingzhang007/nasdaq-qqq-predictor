@@ -144,7 +144,7 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
 
 
 def get_premarket_nq_futures() -> str:
-    """获取盘前纳指期货 (NQ=F) 实时涨跌幅参考"""
+    """获取盘前纳指期货 (NQ=F) 实时涨跌幅并翻译成大白话"""
     try:
         daily = yf.Ticker("NQ=F").history(period="5d", interval="1d")
         intraday = yf.Ticker("NQ=F").history(period="2d", interval="15m")
@@ -152,7 +152,13 @@ def get_premarket_nq_futures() -> str:
             prev_close = daily["Close"].iloc[-2]
             last_price = intraday["Close"].iloc[-1]
             chg_pct = (last_price / prev_close - 1) * 100
-            return f"{last_price:,.2f} ({chg_pct:+.2f}%)"
+            if chg_pct >= 0.5:
+                mood = "盘前明显偏暖"
+            elif chg_pct <= -0.5:
+                mood = "盘前明显承压"
+            else:
+                mood = "盘前小幅震荡"
+            return f"{chg_pct:+.2f}%（{mood}，最新点位 {last_price:,.0f}）"
     except Exception:
         pass
     return "暂未获取到实时报价"
@@ -189,36 +195,69 @@ def main():
     model.fit(train_df[cols], train_df["target"])
     prob_up = float(model.predict_proba(latest_row[cols])[:, 1][0])
 
+    # 关键指标提取与白话翻译
     qqq_close = float(raw_df.loc[latest_date, "qqq_close"])
+    qqq_last_chg = float(raw_df["qqq_close"].pct_change(1).loc[latest_date]) * 100
     sma_200 = float(raw_df["qqq_close"].rolling(200).mean().loc[latest_date])
-    above_200 = "上方（偏强）" if qqq_close >= sma_200 else "下方（偏弱）"
     vxn_pct = float(latest_row["vxn_pct_60"].iloc[0])
     vixy_vol_ratio = float(latest_row["vixy_vol_ratio_20"].iloc[0])
     nq_futures_str = get_premarket_nq_futures()
 
+    # 1. 操作结论翻译
     if prob_up <= 0.35:
-        action = "空仓避险（0% 仓位）"
+        short_tag = "偏空避险"
+        action_text = "建议空仓或大幅减仓（风险信号明显）"
     elif prob_up <= 0.40:
-        action = "半仓防守（50% 仓位）"
+        short_tag = "偏弱防守"
+        action_text = "建议降至半仓（50% 仓位防守）"
     elif prob_up >= 0.55:
-        action = "积极做多（100% 仓位）"
+        short_tag = "偏强看多"
+        action_text = "可积极持有或做多（100% 仓位）"
     else:
-        action = "正常持有（100% 仓位）"
+        short_tag = "中性正常"
+        action_text = "正常持有即可（无明显避险信号）"
 
-    title = f"纳指(QQQ)盘前预测：上涨概率 {prob_up:.1%} | {action.split('（')[0]}"
-    content = f"""### 纳斯达克 100 (QQQ) 每日盘前简报
-- **数据基准日**：{latest_date.strftime('%Y-%m-%d')} 收盘
-- **模型预测上涨概率**：**{prob_up:.2%}**
-- **建议策略仓位**：**{action}**
-- **盘前纳指期货 (NQ=F)**：{nq_futures_str}
+    # 2. 大趋势翻译
+    if qqq_close >= sma_200:
+        trend_desc = f"处于长期上升通道（站稳 200 日牛熊线 ${sma_200:.0f} 上方）"
+    else:
+        trend_desc = f"处于偏弱下跌通道（已跌破 200 日牛熊线 ${sma_200:.0f}）"
+
+    # 3. 恐慌情绪翻译
+    if vxn_pct >= 0.80:
+        panic_desc = f"高度恐慌（比近 3 个月 {vxn_pct:.0%} 的日子都更紧张，波动极大）"
+    elif vxn_pct >= 0.60:
+        panic_desc = f"情绪偏紧张（高于近 3 个月 {vxn_pct:.0%} 的交易日）"
+    else:
+        panic_desc = f"情绪平稳正常（处于近 3 个月较低水平 {vxn_pct:.0%}）"
+
+    # 4. 避险资金动向翻译
+    if vixy_vol_ratio >= 1.5:
+        hedge_desc = f"大资金正在集中买保险避险（恐慌基金成交量放大到平时的 {vixy_vol_ratio:.1f} 倍）"
+    elif vixy_vol_ratio >= 1.1:
+        hedge_desc = f"避险买盘略有升温（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
+    else:
+        hedge_desc = f"资金避险意愿不高（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
+
+    title = f"纳指今日风向：{short_tag}（上涨概率 {prob_up:.1%}）"
+    content = f"""### 一句话结论
+- **今日建议**：**{action_text}**
+- **预测今晚纳指(QQQ)上涨概率**：**{prob_up:.1%}**
+- **盘前纳指期货实时表现**：{nq_futures_str}
 
 ---
-#### 核心风控指标
-- **QQQ 昨晚收盘**：${qqq_close:.2f}（位于 200 日均线 **{above_200}**）
-- **纳指恐慌 (VXN) 60日分位**：{vxn_pct:.1%}
-- **短期恐慌 ETF (VIXY) 量比**：{vixy_vol_ratio:.2f} 倍
+### 为什么这样判断？
+1. **大趋势状态**：QQQ 昨夜收于 **${qqq_close:.2f}**（{qqq_last_chg:+.2f}%），目前**{trend_desc}**。
+2. **市场恐慌程度**：**{panic_desc}**。
+3. **机构避险动作**：**{hedge_desc}**。
 
-> *注：策略基于近 3 年滚动训练的 LightGBM + VIXY 风控模型，仅作量化辅助参考。*"""
+---
+> **怎么看这个概率？**
+> - **55% 以上**：胜率占优，安心持有/做多
+> - **40% – 55%**：正常震荡，默认持有不动
+> - **40% 以下**：风险升温，建议先减半仓
+> - **35% 以下**：高危预警，建议空仓躲大跌
+> *（数据基准：{latest_date.strftime('%Y-%m-%d')} 美股收盘 | 仅供辅助决策）*"""
 
     push_to_wechat(title, content)
 
