@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纳指 (QQQ) 盘前决策看板</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+    .meta-badge {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid #334155;
+    }
+
+    /* Hero Gauge + Action Card */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .gauge-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .gauge-wrap { position: relative; width: 220px; height: 125px; }
+    .gauge-value {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .gauge-label { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+    .action-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .action-title { font-size: 1.35rem; font-weight: 700; margin-top: 6px; }
+    .action-desc { color: #d1d5db; font-size: 0.95rem; }
+    .futures-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .futures-label { color: var(--muted); font-size: 0.85rem; }
+    .futures-val { font-weight: 600; font-size: 0.95rem; }
+
+    /* 4 Indicator Cards */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 24px 0 12px;
+      color: #e5e7eb;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .metric-name { color: var(--muted); font-size: 0.85rem; }
+    .metric-val { font-size: 1.15rem; font-weight: 700; }
+    .metric-explain { color: #d1d5db; font-size: 0.88rem; }
+
+    /* History Table */
+    .table-card { padding: 0; overflow: hidden; }
+    .table-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 500; background: #0f172a; }
+    tr:last-child td { border-bottom: none; }
+    .tag-up { color: var(--green); font-weight: 600; }
+    .tag-down { color: var(--red); font-weight: 600; }
+    .tag-neutral { color: var(--muted); }
+
+    .legend {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .legend span strong { color: #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>纳指 (QQQ) 盘前决策看板</h1>
+        <div class="subtitle">基于 LightGBM + 短期恐慌 VIXY + 费城半导体指数的每日量化辅助系统</div>
+      </div>
+      <div class="meta-badge" id="updated-at">加载最新数据中...</div>
+    </header>
+
+    <div class="hero-grid">
+      <div class="card gauge-card">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 120" width="220" height="120">
+            <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#1f2937" stroke-width="18" stroke-linecap="round" />
+            <path id="gauge-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linecap="round"
+                  stroke-dasharray="282.74" stroke-dashoffset="282.74" style="transition: stroke-dashoffset 0.8s ease, stroke 0.4s ease;" />
+          </svg>
+          <div class="gauge-value" id="prob-val">--%</div>
+        </div>
+        <div class="gauge-label" id="base-date-label">预测下一交易日上涨概率</div>
+      </div>
+
+      <div class="card action-card">
+        <div>
+          <span class="pill" id="signal-pill">--</span>
+          <div class="action-title" id="action-title">正在读取模型建议...</div>
+          <p class="action-desc" id="action-desc"></p>
+        </div>
+        <div class="futures-box">
+          <span class="futures-label">盘前纳指期货 (NQ=F) 实时表现</span>
+          <span class="futures-val" id="futures-val">--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">为什么这样判断？（核心因子拆解）</div>
+    <div class="metrics-grid" id="metrics-grid"></div>
+
+    <div class="section-title">近期每日预测与实盘对比</div>
+    <div class="card table-card">
+      <div class="table-header">
+        <span style="font-weight: 600; font-size: 0.95rem;">最近 20 个交易日模型信号复盘</span>
+        <span style="color: var(--muted); font-size: 0.84rem;" id="recent-summary">--</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>信号基准日</th>
+              <th>QQQ 收盘</th>
+              <th>预测上涨概率</th>
+              <th>模型操作建议</th>
+              <th>次日真实涨跌</th>
+              <th>方向评估</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><strong>55% 以上：</strong>胜率占优，积极持有</span>
+      <span><strong>40% – 55%：</strong>正常震荡，默认持有</span>
+      <span><strong>40% 以下：</strong>风险升温，建议减半仓</span>
+      <span><strong>35% 以下：</strong>高危预警，建议空仓避险</span>
+    </div>
+  </div>
+
+  <script>
+    const COLOR_MAP = {
+      green: { hex: "#10b981", bg: "rgba(16, 185, 129, 0.15)" },
+      blue:  { hex: "#3b82f6", bg: "rgba(59, 130, 246, 0.15)" },
+      amber: { hex: "#f59e0b", bg: "rgba(245, 158, 11, 0.15)" },
+      red:   { hex: "#ef4444", bg: "rgba(239, 68, 68, 0.15)" },
+    };
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch("./data.json?t=" + Date.now());
+        const data = await res.json();
+
+        document.getElementById("updated-at").textContent = `数据更新：${data.updated_at_bj} (北京时间)`;
+        document.getElementById("base-date-label").textContent = `基于 ${data.base_date} 收盘数据预测下一交易日`;
+
+        const prob = data.prob_up; // 0 to 1
+        const color = COLOR_MAP[data.theme_color] || COLOR_MAP.blue;
+
+        // 半圆周长 = pi * 90 = 282.74
+        const arc = document.getElementById("gauge-arc");
+        arc.style.stroke = color.hex;
+        arc.style.strokeDashoffset = 282.74 * (1 - Math.min(Math.max(prob, 0), 1));
+
+        const probEl = document.getElementById("prob-val");
+        probEl.textContent = (prob * 100).toFixed(1) + "%";
+        probEl.style.color = color.hex;
+
+        const pill = document.getElementById("signal-pill");
+        pill.textContent = data.short_tag;
+        pill.style.color = color.hex;
+        pill.style.background = color.bg;
+
+        document.getElementById("action-title").textContent = data.action_title;
+        document.getElementById("action-desc").textContent = data.action_desc;
+        document.getElementById("futures-val").textContent = data.nq_futures;
+
+        // 4 个指标卡片
+        const grid = document.getElementById("metrics-grid");
+        grid.innerHTML = data.cards.map(c => `
+          <div class="card">
+            <div class="metric-head">
+              <span class="metric-name">${c.title}</span>
+              <span class="metric-val" style="color: ${(COLOR_MAP[c.color] || COLOR_MAP.blue).hex}">${c.value}</span>
+            </div>
+            <div class="metric-explain">${c.explain}</div>
+          </div>
+        `).join("");
+
+        // 历史记录表
+        document.getElementById("recent-summary").textContent = data.recent_summary;
+        const tbody = document.getElementById("history-tbody");
+        tbody.innerHTML = data.recent_history.map(row => {
+          const retHtml = row.next_ret === null
+            ? `<span class="tag-neutral">等待开盘</span>`
+            : `<span class="${row.next_ret >= 0 ? 'tag-up' : 'tag-down'}">${row.next_ret >= 0 ? '+' : ''}${(row.next_ret * 100).toFixed(2)}%</span>`;
+          let hitHtml = `<span class="tag-neutral">—</span>`;
+          if (row.hit === true) hitHtml = `<span class="tag-up">命中 ✓</span>`;
+          if (row.hit === false) hitHtml = `<span class="tag-down">偏离 ✗</span>`;
+
+          return `
+            <tr>
+              <td>${row.date}</td>
+              <td>$${row.close.toFixed(2)}</td>
+              <td><strong>${(row.prob_up * 100).toFixed(1)}%</strong></td>
+              <td>${row.signal_text}</td>
+              <td>${retHtml}</td>
+              <td>${hitHtml}</td>
+            </tr>
+          `;
+        }).join("");
+      } catch (e) {
+        document.getElementById("action-title").textContent = "数据加载失败，请稍后刷新";
+        console.error(e);
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

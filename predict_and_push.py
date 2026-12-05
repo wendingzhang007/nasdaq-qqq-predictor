@@ -1,3 +1,5 @@
+import argparse
+import json
 import os
 import warnings
 from datetime import datetime, time as dt_time
@@ -5,7 +7,6 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
-import pandas_market_calendars as mcal
 import requests
 import yfinance as yf
 from sklearn.ensemble import GradientBoostingClassifier
@@ -21,6 +22,7 @@ except (ImportError, OSError):
 
 def is_premarket_run_valid() -> tuple[bool, str]:
     """检查当前是否为美股交易日及美东盘前窗口（手动触发时跳过时间限制）"""
+    import pandas_market_calendars as mcal
     event_name = os.getenv("GITHUB_EVENT_NAME", "")
     ny_now = datetime.now(ZoneInfo("America/New_York"))
 
@@ -128,7 +130,6 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     feat["dxy_ret_1d"] = df["dxy"].pct_change(1)
     feat["dxy_ret_5d"] = df["dxy"].pct_change(5)
 
-    # 费城半导体指数 (^SOX) 与半导体 ETF (SOXX) 强弱特征
     feat["sox_ret_1d"] = df["sox"].pct_change(1)
     feat["sox_ret_5d"] = df["sox"].pct_change(5)
     feat["sox_rel_1d"] = feat["sox_ret_1d"] - feat["qqq_ret_1d"]
@@ -141,7 +142,6 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     feat["day_of_week"] = df.index.dayofweek
     feat["day_of_month"] = df.index.day
 
-    # VIXY 短期恐慌特征
     vixy_ret_1d = df["vixy_close"].pct_change(1)
     vixy_ret_5d = df["vixy_close"].pct_change(5)
     feat["vixy_ret_1d"] = vixy_ret_1d
@@ -158,7 +158,6 @@ def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
 
 
 def get_premarket_nq_futures() -> str:
-    """获取盘前纳指期货 (NQ=F) 实时涨跌幅并翻译成大白话"""
     try:
         daily = yf.Ticker("NQ=F").history(period="5d", interval="1d")
         intraday = yf.Ticker("NQ=F").history(period="2d", interval="15m")
@@ -178,6 +177,16 @@ def get_premarket_nq_futures() -> str:
     return "暂未获取到实时报价"
 
 
+def signal_label(prob_up: float) -> tuple[str, str, str]:
+    if prob_up <= 0.35:
+        return "偏空避险", "空仓避险（0% 仓位）", "red"
+    if prob_up <= 0.40:
+        return "偏弱防守", "半仓防守（50% 仓位）", "amber"
+    if prob_up >= 0.55:
+        return "偏强看多", "积极做多（100% 仓位）", "green"
+    return "中性正常", "正常持有（100% 仓位）", "blue"
+
+
 def push_to_wechat(title: str, content: str):
     token = os.getenv("PUSHPLUS_TOKEN", "").strip()
     if not token:
@@ -195,21 +204,69 @@ def push_to_wechat(title: str, content: str):
 
 
 def main():
-    ok, msg = is_premarket_run_valid()
-    print(msg)
-    if not ok:
-        return
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json-only", action="store_true", help="仅生成看板数据 JSON，不推送微信")
+    args = parser.parse_args()
+
+    if not args.json_only:
+        ok, msg = is_premarket_run_valid()
+        print(msg)
+        if not ok:
+            return
 
     raw_df, feat_df, cols = fetch_and_build_features()
+    valid_feat = feat_df.dropna(subset=cols)
+
+    # 1. 最新交易日预测（使用最近 756 天完整样本训练）
     train_df = feat_df.dropna(subset=cols + ["target"]).iloc[-756:]
-    latest_row = feat_df.dropna(subset=cols).iloc[[-1]]
+    latest_row = valid_feat.iloc[[-1]]
     latest_date = latest_row.index[0]
 
     model = make_model()
     model.fit(train_df[cols], train_df["target"])
     prob_up = float(model.predict_proba(latest_row[cols])[:, 1][0])
 
-    # 关键指标提取与白话翻译
+    # 2. 最近 19 个已验证交易日 + 今日（共 20 天）样本外复盘数据
+    hist_window = valid_feat.iloc[-20:-1]
+    hist_train_end = len(feat_df.dropna(subset=cols + ["target"])) - 20
+    hist_train_df = feat_df.dropna(subset=cols + ["target"]).iloc[max(0, hist_train_end - 756) : hist_train_end]
+    hist_model = make_model()
+    hist_model.fit(hist_train_df[cols], hist_train_df["target"])
+    hist_probs = hist_model.predict_proba(hist_window[cols])[:, 1]
+
+    recent_history = []
+    hits = 0
+    evaluated = 0
+    for idx, p in zip(hist_window.index, hist_probs):
+        p_val = float(p)
+        nxt = float(feat_df.loc[idx, "next_ret"])
+        _, sig_txt, _ = signal_label(p_val)
+        # 方向评估：预测 >=50% 且次日涨，或预测 <50% 且次日跌
+        is_hit = bool((p_val >= 0.5 and nxt > 0) or (p_val < 0.5 and nxt <= 0))
+        hits += int(is_hit)
+        evaluated += 1
+        recent_history.append({
+            "date": idx.strftime("%Y-%m-%d"),
+            "close": round(float(raw_df.loc[idx, "qqq_close"]), 2),
+            "prob_up": round(p_val, 4),
+            "signal_text": sig_txt,
+            "next_ret": round(nxt, 5),
+            "hit": is_hit,
+        })
+
+    # 把最新一天放在最前面展示
+    short_tag, action_short, theme_color = signal_label(prob_up)
+    recent_history.append({
+        "date": latest_date.strftime("%Y-%m-%d"),
+        "close": round(float(raw_df.loc[latest_date, "qqq_close"]), 2),
+        "prob_up": round(prob_up, 4),
+        "signal_text": action_short,
+        "next_ret": None,
+        "hit": None,
+    })
+    recent_history.reverse()
+
+    # 3. 指标提取与白话翻译
     qqq_close = float(raw_df.loc[latest_date, "qqq_close"])
     qqq_last_chg = float(raw_df["qqq_close"].pct_change(1).loc[latest_date]) * 100
     sma_200 = float(raw_df["qqq_close"].rolling(200).mean().loc[latest_date])
@@ -219,47 +276,107 @@ def main():
     sox_close = float(raw_df.loc[latest_date, "sox"])
     sox_last_chg = float(latest_row["sox_ret_1d"].iloc[0]) * 100
     sox_rel_1d = float(latest_row["sox_rel_1d"].iloc[0]) * 100
-
     nq_futures_str = get_premarket_nq_futures()
 
     if prob_up <= 0.35:
-        short_tag = "偏空避险"
         action_text = "建议空仓或大幅减仓（风险信号明显）"
+        action_desc = "模型检测到短期下跌风险显著升高，建议优先保住本金，空仓观望。"
     elif prob_up <= 0.40:
-        short_tag = "偏弱防守"
         action_text = "建议降至半仓（50% 仓位防守）"
+        action_desc = "模型认为短期胜率偏低，建议先减半仓锁定部分利润、降低回撤。"
     elif prob_up >= 0.55:
-        short_tag = "偏强看多"
         action_text = "可积极持有或做多（100% 仓位）"
+        action_desc = "多维因子偏向多头，胜率占优，可安心满仓持有 QQQ。"
     else:
-        short_tag = "中性正常"
         action_text = "正常持有即可（无明显避险信号）"
+        action_desc = "市场处于正常震荡区间，没有触发极端避险阈值，按原定计划持有即可。"
 
     if qqq_close >= sma_200:
+        trend_val = f"${qqq_close:.2f}（牛熊线上方）"
         trend_desc = f"处于长期上升通道（站稳 200 日牛熊线 ${sma_200:.0f} 上方）"
+        trend_color = "green"
     else:
+        trend_val = f"${qqq_close:.2f}（跌破牛熊线）"
         trend_desc = f"处于偏弱下跌通道（已跌破 200 日牛熊线 ${sma_200:.0f}）"
+        trend_color = "red"
 
     if sox_rel_1d >= 0.5:
         sox_mood = "明显跑赢纳指，芯片板块领涨"
+        sox_color = "green"
     elif sox_rel_1d <= -0.5:
         sox_mood = "明显跑输纳指，芯片板块在拖累大盘"
+        sox_color = "red"
     else:
         sox_mood = "与纳指走势基本同步"
+        sox_color = "blue"
 
     if vxn_pct >= 0.80:
         panic_desc = f"高度恐慌（比近 3 个月 {vxn_pct:.0%} 的日子都更紧张，波动极大）"
+        panic_color = "red"
     elif vxn_pct >= 0.60:
         panic_desc = f"情绪偏紧张（高于近 3 个月 {vxn_pct:.0%} 的交易日）"
+        panic_color = "amber"
     else:
         panic_desc = f"情绪平稳正常（处于近 3 个月较低水平 {vxn_pct:.0%}）"
+        panic_color = "green"
 
     if vixy_vol_ratio >= 1.5:
         hedge_desc = f"大资金正在集中买保险避险（恐慌基金成交量放大到平时的 {vixy_vol_ratio:.1f} 倍）"
+        hedge_color = "red"
     elif vixy_vol_ratio >= 1.1:
         hedge_desc = f"避险买盘略有升温（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
+        hedge_color = "amber"
     else:
         hedge_desc = f"资金避险意愿不高（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
+        hedge_color = "green"
+
+    # 4. 保存看板数据到 docs/data.json
+    os.makedirs("docs", exist_ok=True)
+    bj_now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M")
+    dashboard_data = {
+        "updated_at_bj": bj_now,
+        "base_date": latest_date.strftime("%Y-%m-%d"),
+        "prob_up": round(prob_up, 4),
+        "short_tag": short_tag,
+        "theme_color": theme_color,
+        "action_title": action_text,
+        "action_desc": action_desc,
+        "nq_futures": nq_futures_str,
+        "cards": [
+            {
+                "title": "大趋势状态 (QQQ)",
+                "value": f"${qqq_close:.2f} ({qqq_last_chg:+.2f}%)",
+                "explain": trend_desc,
+                "color": trend_color,
+            },
+            {
+                "title": "费城半导体风向 (^SOX)",
+                "value": f"{sox_close:,.0f} ({sox_last_chg:+.2f}%)",
+                "explain": sox_mood,
+                "color": sox_color,
+            },
+            {
+                "title": "市场恐慌程度 (VXN)",
+                "value": f"近3月 {vxn_pct:.0%} 分位",
+                "explain": panic_desc,
+                "color": panic_color,
+            },
+            {
+                "title": "机构避险动作 (VIXY)",
+                "value": f"量比 {vixy_vol_ratio:.2f}x",
+                "explain": hedge_desc,
+                "color": hedge_color,
+            },
+        ],
+        "recent_summary": f"近 {evaluated} 个已收盘交易日方向命中 {hits}/{evaluated} ({hits / evaluated:.1%})",
+        "recent_history": recent_history,
+    }
+    with open("docs/data.json", "w", encoding="utf-8") as f:
+        json.dump(dashboard_data, f, ensure_ascii=False, indent=2)
+    print("已更新 docs/data.json")
+
+    if args.json_only:
+        return
 
     title = f"纳指今日风向：{short_tag}（上涨概率 {prob_up:.1%}）"
     content = f"""### 一句话结论

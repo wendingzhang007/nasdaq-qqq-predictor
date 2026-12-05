@@ -1,0 +1,199 @@
+{
+  "updated_at_bj": "2026-12-05 21:48",
+  "base_date": "2026-12-04",
+  "prob_up": 0.2543,
+  "short_tag": "偏空避险",
+  "theme_color": "red",
+  "action_title": "建议空仓或大幅减仓（风险信号明显）",
+  "action_desc": "模型检测到短期下跌风险显著升高，建议优先保住本金，空仓观望。",
+  "nq_futures": "-2.60%（盘前明显承压，最新点位 26,938）",
+  "cards": [
+    {
+      "title": "大趋势状态 (QQQ)",
+      "value": "$654.41 (-2.64%)",
+      "explain": "处于偏弱下跌通道（已跌破 200 日牛熊线 $684）",
+      "color": "red"
+    },
+    {
+      "title": "费城半导体风向 (^SOX)",
+      "value": "9,362 (-6.40%)",
+      "explain": "明显跑输纳指，芯片板块在拖累大盘",
+      "color": "red"
+    },
+    {
+      "title": "市场恐慌程度 (VXN)",
+      "value": "近3月 77% 分位",
+      "explain": "情绪偏紧张（高于近 3 个月 77% 的交易日）",
+      "color": "amber"
+    },
+    {
+      "title": "机构避险动作 (VIXY)",
+      "value": "量比 0.75x",
+      "explain": "资金避险意愿不高（成交量为平时的 0.8 倍）",
+      "color": "green"
+    }
+  ],
+  "recent_summary": "近 19 个已收盘交易日方向命中 10/19 (52.6%)",
+  "recent_history": [
+    {
+      "date": "2026-12-04",
+      "close": 654.41,
+      "prob_up": 0.2543,
+      "signal_text": "空仓避险（0% 仓位）",
+      "next_ret": null,
+      "hit": null
+    },
+    {
+      "date": "2026-12-03",
+      "close": 672.16,
+      "prob_up": 0.5772,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": -0.02641,
+      "hit": false
+    },
+    {
+      "date": "2026-12-02",
+      "close": 666.26,
+      "prob_up": 0.4083,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": 0.00886,
+      "hit": false
+    },
+    {
+      "date": "2026-12-01",
+      "close": 670.01,
+      "prob_up": 0.7141,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": -0.0056,
+      "hit": false
+    },
+    {
+      "date": "2026-11-30",
+      "close": 658.15,
+      "prob_up": 0.4613,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": 0.01802,
+      "hit": false
+    },
+    {
+      "date": "2026-11-27",
+      "close": 650.99,
+      "prob_up": 0.6676,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": 0.011,
+      "hit": true
+    },
+    {
+      "date": "2026-11-25",
+      "close": 633.93,
+      "prob_up": 0.6565,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": 0.02691,
+      "hit": true
+    },
+    {
+      "date": "2026-11-24",
+      "close": 638.1,
+      "prob_up": 0.4557,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": -0.00653,
+      "hit": true
+    },
+    {
+      "date": "2026-11-23",
+      "close": 651.03,
+      "prob_up": 0.4935,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": -0.01986,
+      "hit": true
+    },
+    {
+      "date": "2026-11-20",
+      "close": 608.45,
+      "prob_up": 0.7332,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": 0.06998,
+      "hit": true
+    },
+    {
+      "date": "2026-11-19",
+      "close": 645.04,
+      "prob_up": 0.6711,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": -0.05673,
+      "hit": false
+    },
+    {
+      "date": "2026-11-18",
+      "close": 659.51,
+      "prob_up": 0.55,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": -0.02194,
+      "hit": false
+    },
+    {
+      "date": "2026-11-17",
+      "close": 656.95,
+      "prob_up": 0.6843,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": 0.0039,
+      "hit": true
+    },
+    {
+      "date": "2026-11-16",
+      "close": 661.75,
+      "prob_up": 0.4013,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": -0.00725,
+      "hit": true
+    },
+    {
+      "date": "2026-11-13",
+      "close": 679.89,
+      "prob_up": 0.5375,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": -0.02668,
+      "hit": false
+    },
+    {
+      "date": "2026-11-12",
+      "close": 688.17,
+      "prob_up": 0.5892,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": -0.01203,
+      "hit": false
+    },
+    {
+      "date": "2026-11-11",
+      "close": 690.38,
+      "prob_up": 0.4787,
+      "signal_text": "正常持有（100% 仓位）",
+      "next_ret": -0.0032,
+      "hit": true
+    },
+    {
+      "date": "2026-11-10",
+      "close": 674.76,
+      "prob_up": 0.5907,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": 0.02315,
+      "hit": true
+    },
+    {
+      "date": "2026-11-09",
+      "close": 679.35,
+      "prob_up": 0.6525,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": -0.00676,
+      "hit": false
+    },
+    {
+      "date": "2026-11-06",
+      "close": 656.1,
+      "prob_up": 0.6459,
+      "signal_text": "积极做多（100% 仓位）",
+      "next_ret": 0.03544,
+      "hit": true
+    }
+  ]
+}
