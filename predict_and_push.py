@@ -77,7 +77,7 @@ def compute_rsi(series: pd.Series, window: int = 14) -> pd.Series:
 
 def fetch_and_build_features() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     tickers = ["QQQ", "^VXN", "^VIX", "^TNX", "DX-Y.NYB", "SOXX", "^SOX", "SPY", "VIXY"]
-    raw = yf.download(tickers, period="4y", auto_adjust=True, progress=False, threads=False)
+    raw = yf.download(tickers, period="11y", auto_adjust=True, progress=False, threads=False)
     raw.index = pd.to_datetime(raw.index).tz_localize(None)
 
     df = pd.DataFrame(index=raw.index)
@@ -330,23 +330,23 @@ def main():
         hedge_desc = f"资金避险意愿不高（成交量为平时的 {vixy_vol_ratio:.1f} 倍）"
         hedge_color = "green"
 
-    # 4. 提取近 3 年（约 756 个交易日）全指标历史走势
+    # 4. 提取近 10 年（约 2520 个交易日）全指标历史走势
     sma_200_series = raw_df["qqq_close"].rolling(200).mean()
     sox_sma60_series = raw_df["sox"].rolling(60).mean()
     vixy_vr_series = feat_df["vixy_vol_ratio_20"]
 
-    slice_3y = raw_df.iloc[-756:]
-    idx_3y = slice_3y.index
-    history_3y = {
-        "dates": [d.strftime("%Y-%m-%d") for d in idx_3y],
-        "qqq": [round(float(x), 2) for x in slice_3y["qqq_close"]],
-        "sma200": [round(float(x), 2) if pd.notna(x) else None for x in sma_200_series.loc[idx_3y]],
-        "sox": [round(float(x), 2) for x in slice_3y["sox"]],
-        "sox_sma60": [round(float(x), 2) if pd.notna(x) else None for x in sox_sma60_series.loc[idx_3y]],
-        "vxn": [round(float(x), 2) for x in slice_3y["vxn"]],
-        "vix": [round(float(x), 2) for x in slice_3y["vix"]],
-        "vixy_vr": [round(float(x), 2) if pd.notna(x) else 1.0 for x in vixy_vr_series.loc[idx_3y]],
-        "vixy_close": [round(float(x), 2) for x in slice_3y["vixy_close"]],
+    slice_10y = raw_df.iloc[-2520:]
+    idx_10y = slice_10y.index
+    history_10y = {
+        "dates": [d.strftime("%Y-%m-%d") for d in idx_10y],
+        "qqq": [round(float(x), 2) for x in slice_10y["qqq_close"]],
+        "sma200": [round(float(x), 2) if pd.notna(x) else None for x in sma_200_series.loc[idx_10y]],
+        "sox": [round(float(x), 2) for x in slice_10y["sox"]],
+        "sox_sma60": [round(float(x), 2) if pd.notna(x) else None for x in sox_sma60_series.loc[idx_10y]],
+        "vxn": [round(float(x), 2) for x in slice_10y["vxn"]],
+        "vix": [round(float(x), 2) for x in slice_10y["vix"]],
+        "vixy_vr": [round(float(x), 2) if pd.notna(x) else 1.0 for x in vixy_vr_series.loc[idx_10y]],
+        "vixy_close": [round(float(x), 2) for x in slice_10y["vixy_close"]],
     }
 
     # 5. 保存看板数据到 docs/data.json
@@ -367,7 +367,7 @@ def main():
                 "value": f"${qqq_close:.2f} ({qqq_last_chg:+.2f}%)",
                 "explain": trend_desc,
                 "color": trend_color,
-                "action_hint": "点击查看 3 年历史走势 →",
+                "action_hint": "点击查看 10 年历史走势 →",
                 "modal": "trend",
             },
             {
@@ -375,7 +375,7 @@ def main():
                 "value": f"{sox_close:,.0f} ({sox_last_chg:+.2f}%)",
                 "explain": sox_mood,
                 "color": sox_color,
-                "action_hint": "点击查看 3 年历史走势 →",
+                "action_hint": "点击查看 10 年历史走势 →",
                 "modal": "sox",
             },
             {
@@ -383,7 +383,7 @@ def main():
                 "value": f"近3月 {vxn_pct:.0%} 分位",
                 "explain": panic_desc,
                 "color": panic_color,
-                "action_hint": "点击查看 3 年历史走势 →",
+                "action_hint": "点击查看 10 年历史走势 →",
                 "modal": "fear",
             },
             {
@@ -391,11 +391,11 @@ def main():
                 "value": f"量比 {vixy_vol_ratio:.2f}x",
                 "explain": hedge_desc,
                 "color": hedge_color,
-                "action_hint": "点击查看 3 年历史走势 →",
+                "action_hint": "点击查看 10 年历史走势 →",
                 "modal": "hedge",
             },
         ],
-        "history_3y": history_3y,
+        "history_10y": history_10y,
         "recent_summary": f"近 {evaluated} 个已收盘交易日方向命中 {hits}/{evaluated} ({hits / evaluated:.1%})",
         "recent_history": recent_history,
     }
