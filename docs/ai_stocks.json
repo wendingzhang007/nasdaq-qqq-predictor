@@ -1,5 +1,5 @@
 {
-  "updated_at_bj": "2026-12-05 23:10",
+  "updated_at_bj": "2026-12-06 10:54",
   "market_date": "2026-12-04",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
@@ -24,8 +24,8 @@
       "summary": "最新收盘 $138.81（日涨跌 -7.81%），较52周高点回撤 -42.9%。",
       "technical_view": "RSI14=39.9，MA20=$156.86，MA60=$198.68，量比 0.9x。",
       "catalysts": [
-        "Nvidia stock erases most of Jensen Huang return gains as Polymarket exit odds hit 40% (Yahoo Finance)",
-        "Jensen Huang said 'I do not recall' 138 times in Nvidia spy-probe testimony (Yahoo Finance)"
+        "A US government stake in Nvidia would cost more than $300 billion: Chart of the Day (Yahoo Finance)",
+        "Nvidia stock erases most of Jensen Huang return gains as Polymarket exit odds hit 40% (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -51,8 +51,8 @@
       "summary": "最新收盘 $727.08（日涨跌 -4.47%），较52周高点回撤 -42.0%。",
       "technical_view": "RSI14=45.9，MA20=$708.67，MA60=$880.0，量比 0.99x。",
       "catalysts": [
-        "Micron Is Down 11% in a Month. Goldman Sachs Just Upgraded It to Buy With a $1,100 Target. Can MU Get Back to $800? (24/7 Wall St.)",
-        "Here's What a $10,000 Investment in Sandisk (SNDK) Stock -- Which Recently Split 8 for 1 -- Could Be Worth in 2027, 2030, and 2035 (Motley Fool)"
+        "Cameron Dawson Says Micron’s Margins “Fall a Lot” in a Downturn. Analysts Already Pencil In a 22-Point Drop (TIKR)",
+        "Is Micron Stock a Buy Right Now? (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -78,8 +78,8 @@
       "summary": "最新收盘 $102.46（日涨跌 +1.33%），较52周高点回撤 -65.2%。",
       "technical_view": "RSI14=45.5，MA20=$97.31，MA60=$156.93，量比 1.27x。",
       "catalysts": [
-        "Micron Is Down 11% in a Month. Goldman Sachs Just Upgraded It to Buy With a $1,100 Target. Can MU Get Back to $800? (24/7 Wall St.)",
-        "Here's What a $10,000 Investment in Sandisk (SNDK) Stock -- Which Recently Split 8 for 1 -- Could Be Worth in 2027, 2030, and 2035 (Motley Fool)"
+        "Cameron Dawson Says Micron’s Margins “Fall a Lot” in a Downturn. Analysts Already Pencil In a 22-Point Drop (TIKR)",
+        "Micron Is Down 11% in a Month. Goldman Sachs Just Upgraded It to Buy With a $1,100 Target. Can MU Get Back to $800? (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -105,8 +105,8 @@
       "summary": "最新收盘 $345.87（日涨跌 -0.28%），较52周高点回撤 -4.2%。",
       "technical_view": "RSI14=38.0，MA20=$351.12，MA60=$342.96，量比 0.81x。",
       "catalysts": [
-        "No Tesla App Store: Musk Says Its Install Base Is “Off by a Few Orders of Magnitude” From iOS (TIKR)",
-        "Trump Said $365 Billion. TSMC Says Its Arizona Investment Is Still $265 Billion (24/7 Wall St.)"
+        "Apple, Google and Microsoft issue a rare warning on encryption (TheStreet)",
+        "Jim Cramer Says Put Half Your Savings in Index Funds as a Hedge Against Your Own Mistakes (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -132,8 +132,8 @@
       "summary": "最新收盘 $450.0（日涨跌 -3.66%），较52周高点回撤 -19.4%。",
       "technical_view": "RSI14=16.3，MA20=$500.55，MA60=$512.77，量比 1.03x。",
       "catalysts": [
-        "3 Reasons Microsoft Could Be a Millionaire-Maker Stock -- and 1 Reason It Might Not (Motley Fool)",
-        "Get your cash out of US banks now and change passwords quickly, warns Yang: ‘Rolling outages’ are coming (Moneywise)"
+        "Apple, Google and Microsoft issue a rare warning on encryption (TheStreet)",
+        "Prediction: The AI Trade Will Do This by the End of 2027 (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -152,15 +152,15 @@
       "ma20": 285.28,
       "ma60": 317.11,
       "vol_ratio": 0.77,
-      "forward_pe": 18.5,
+      "forward_pe": 18.7,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $285.39（日涨跌 -2.17%），较52周高点回撤 -30.1%。",
       "technical_view": "RSI14=44.9，MA20=$285.28，MA60=$317.11，量比 0.77x。",
       "catalysts": [
-        "No Tesla App Store: Musk Says Its Install Base Is “Off by a Few Orders of Magnitude” From iOS (TIKR)",
-        "Tesla’s Robotaxi Is “Coming Next” to Las Vegas, Where Uber Already Runs Driverless Rivals (TIKR)"
+        "Apple, Google and Microsoft issue a rare warning on encryption (TheStreet)",
+        "Constellation’s Google Deal Is Large. The First Added Power Is Still Years Away (Insider Monkey)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -186,8 +186,8 @@
       "summary": "最新收盘 $254.52（日涨跌 -1.65%），较52周高点回撤 -11.4%。",
       "technical_view": "RSI14=42.9，MA20=$259.41，MA60=$255.19，量比 0.84x。",
       "catalysts": [
-        "Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors. (Motley Fool)",
-        "Musk Says Grok Bot “Is Great at Finding You the Best Deals.” Shopify Says AI Agents Shaped Black Friday (TIKR)"
+        "Bank of America delivers a clear 2027 message on Amazon stock (TheStreet)",
+        "Apple, Google and Microsoft issue a rare warning on encryption (TheStreet)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -206,15 +206,15 @@
       "ma20": 390.34,
       "ma60": 379.93,
       "vol_ratio": 0.97,
-      "forward_pe": 189.8,
+      "forward_pe": 190.2,
       "signal": "积极关注",
       "signal_color": "green",
       "score": 78,
       "summary": "最新收盘 $410.65（日涨跌 -3.32%），较52周高点回撤 -17.7%。",
       "technical_view": "RSI14=56.5，MA20=$390.34，MA60=$379.93，量比 0.97x。",
       "catalysts": [
-        "No Tesla App Store: Musk Says Its Install Base Is “Off by a Few Orders of Magnitude” From iOS (TIKR)",
-        "If You Had Invested $10,000 in Tesla Instead of an S&P 500 ETF, How Much Would You Have Today? (24/7 Wall St.)"
+        "Tesla Said Little About a SpaceX Merger. Bettors Still Give It 90% Odds, Gene Munster Says (Benzinga)",
+        "Does Elon Musk Have the Votes for a Tesla-SpaceX Merger? (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
