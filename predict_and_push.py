@@ -32,10 +32,11 @@ def is_premarket_run_valid() -> tuple[bool, str]:
     if schedule.empty and event_name == "schedule":
         return False, f"今日 ({today_str}) 为美股休市日，跳过推送。"
 
+    # 2. 定时任务模式下，仅在美东 06:45 ~ 08:05 执行（开盘前约 2 小时，夏冬令时互斥防重）
     if event_name == "schedule":
         now_t = ny_now.time()
-        if not (dt_time(8, 30) <= now_t <= dt_time(9, 29)):
-            return False, f"当前美东时间 {ny_now.strftime('%H:%M')} 不在盘前窗口内，跳过。"
+        if not (dt_time(6, 45) <= now_t <= dt_time(8, 5)):
+            return False, f"当前美东时间 {ny_now.strftime('%H:%M')} 不在盘前 2 小时窗口内，跳过。"
 
     return True, f"美东时间 {ny_now.strftime('%Y-%m-%d %H:%M')}"
 

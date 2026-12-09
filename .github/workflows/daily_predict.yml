@@ -2,8 +2,9 @@ name: Daily Nasdaq QQQ Prediction
 
 on:
   schedule:
-    - cron: '0 13 * * 1-5'
-    - cron: '0 14 * * 1-5'
+    # 错峰改到 :17 分避开整点拥堵（夏令时北京时间 19:17 / 冬令时北京时间 20:17）
+    - cron: '17 11 * * 1-5'
+    - cron: '17 12 * * 1-5'
   workflow_dispatch:
 
 permissions:
