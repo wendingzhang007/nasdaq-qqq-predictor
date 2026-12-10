@@ -32,11 +32,18 @@ def is_premarket_run_valid() -> tuple[bool, str]:
     if schedule.empty and event_name == "schedule":
         return False, f"今日 ({today_str}) 为美股休市日，跳过推送。"
 
-    # 2. 定时任务模式下，仅在美东 06:45 ~ 08:05 执行（开盘前约 2 小时，夏冬令时互斥防重）
+    # 2. 定时任务模式下：只卡最早开始时间 (美东 06:45) + 按美东日期去重（不再设截止时间，防止 GitHub 队列延迟漏发）
     if event_name == "schedule":
-        now_t = ny_now.time()
-        if not (dt_time(6, 45) <= now_t <= dt_time(8, 5)):
-            return False, f"当前美东时间 {ny_now.strftime('%H:%M')} 不在盘前 2 小时窗口内，跳过。"
+        if ny_now.time() < dt_time(6, 45):
+            return False, f"当前美东时间 {ny_now.strftime('%H:%M')} 早于盘前窗口，跳过。"
+        if os.path.exists("docs/data.json"):
+            try:
+                with open("docs/data.json", "r", encoding="utf-8") as f:
+                    prev = json.load(f)
+                if prev.get("last_pushed_date_ny") == today_str:
+                    return False, f"今日 ({today_str}) 已推送过，跳过重复发送。"
+            except Exception:
+                pass
 
     return True, f"美东时间 {ny_now.strftime('%Y-%m-%d %H:%M')}"
 
@@ -353,8 +360,10 @@ def main():
     # 5. 保存看板数据到 docs/data.json
     os.makedirs("docs", exist_ok=True)
     bj_now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M")
+    ny_today = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
     dashboard_data = {
         "updated_at_bj": bj_now,
+        "last_pushed_date_ny": ny_today if not args.json_only else "",
         "base_date": latest_date.strftime("%Y-%m-%d"),
         "prob_up": round(prob_up, 4),
         "short_tag": short_tag,
