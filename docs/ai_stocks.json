@@ -1,5 +1,5 @@
 {
-  "updated_at_bj": "2026-12-12 19:40",
+  "updated_at_bj": "2026-12-13 17:24",
   "market_date": "2026-12-11",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
@@ -24,8 +24,8 @@
       "summary": "最新收盘 $127.53（日涨跌 +1.56%），较52周高点回撤 -47.5%。",
       "technical_view": "RSI14=51.1，MA20=$145.56，MA60=$191.57，量比 0.8x。",
       "catalysts": [
-        "Anthropic is winning as cracks emerge in the AI boom (Yahoo Finance Video)",
-        "Not Bitcoin. Not Ethereum. This Will Be the Top Cryptocurrency of 2027. (Motley Fool)"
+        "AI Capex Is “Running Into a Lot of Its Own Frications,” per a CNBC Guest. Nvidia Sells Into It (TIKR)",
+        "NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks (Stocktwits)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -51,8 +51,8 @@
       "summary": "最新收盘 $756.75（日涨跌 +6.62%），较52周高点回撤 -39.7%。",
       "technical_view": "RSI14=62.5，MA20=$698.21，MA60=$860.31，量比 1.14x。",
       "catalysts": [
-        "Citi Cut Its Lam Research Target to $335 From $435. It Still Sees 88% Upside (TIKR)",
-        "Micron Just Grabbed the Lead in Automotive Memory. Are the Cyclical Fears Overdone? (Motley Fool)"
+        "Will Micron Be the Next Memory Stock to Split Its Shares? (Motley Fool)",
+        "Micron Just Unleashed Up to $35 Billion in Share Buybacks. Is the Stock a Buy Before Its Dec. 17 Report? (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -78,8 +78,8 @@
       "summary": "最新收盘 $85.59（日涨跌 +0.19%），较52周高点回撤 -70.9%。",
       "technical_view": "RSI14=53.8，MA20=$91.45，MA60=$147.98，量比 0.79x。",
       "catalysts": [
-        "Spot NAND Cracked, but Sandisk’s CFO Still Says Price Floors “Give Us About 80% Gross Margin.” Finally, Visibility (TIKR)",
-        "Barclays’ $288 Target Says Sandisk’s Selloff Went Too Far (TIKR)"
+        "Sandisk (SNDK) Stock Sees Modest Fair Value Cut As Analysts Debate AI Demand (Simply Wall St.)",
+        "Will Micron Be the Next Memory Stock to Split Its Shares? (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -105,8 +105,8 @@
       "summary": "最新收盘 $338.65（日涨跌 -0.81%），较52周高点回撤 -6.2%。",
       "technical_view": "RSI14=46.3，MA20=$350.36，MA60=$344.14，量比 0.98x。",
       "catalysts": [
-        "Apple Is Up 29% So Far This Year. Is It a Buy Heading Into 2027? (Motley Fool)",
-        "Dan Ives Stock Picks 2027: Tech Bull Picks AMZN, MSFT, GOOGL And AAPL As AI Winners For 2027 — Says Nvidia Fears Are Creating A 'Perfect Storm' For AI Stocks (Stocktwits)"
+        "An NSA Warning Just Rattled Crypto. 2 Cybersecurity Stocks Poised to Profit From the Fear Heading Into 2027 (Motley Fool)",
+        "Billionaire Abigail Johnson’s Fidelity Reported a $2.3 Trillion 13F Portfolio, and Nvidia Alone Is 9.2% of It (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -132,8 +132,8 @@
       "summary": "最新收盘 $439.91（日涨跌 -0.38%），较52周高点回撤 -21.2%。",
       "technical_view": "RSI14=32.8，MA20=$481.89，MA60=$509.32，量比 0.98x。",
       "catalysts": [
-        "Soaring prices of smartphones, laptops, and game consoles hit holiday shoppers' wallets thanks to AI (Yahoo Finance)",
-        "Opinion: OpenAI, Anthropic and Google Have “a Data Network Effect,” per Nilay Patel. Alphabet’s Lead Gets Harder to Catch (TIKR)"
+        "An NSA Warning Just Rattled Crypto. 2 Cybersecurity Stocks Poised to Profit From the Fear Heading Into 2027 (Motley Fool)",
+        "5 urgent governance challenges AI must answer (Investing.com)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -159,8 +159,8 @@
       "summary": "最新收盘 $268.85（日涨跌 -1.15%），较52周高点回撤 -34.1%。",
       "technical_view": "RSI14=52.1，MA20=$282.28，MA60=$311.43，量比 1.2x。",
       "catalysts": [
-        "Opinion: OpenAI, Anthropic and Google Have “a Data Network Effect,” per Nilay Patel. Alphabet’s Lead Gets Harder to Catch (TIKR)",
-        "Google’s AI Glasses Start at $395. Snap’s $2,195 Specs Have a Big Problem (TIKR)"
+        "An NSA Warning Just Rattled Crypto. 2 Cybersecurity Stocks Poised to Profit From the Fear Heading Into 2027 (Motley Fool)",
+        "5 urgent governance challenges AI must answer (Investing.com)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -186,8 +186,8 @@
       "summary": "最新收盘 $252.39（日涨跌 +1.00%），较52周高点回撤 -12.1%。",
       "technical_view": "RSI14=54.5，MA20=$256.6，MA60=$255.5，量比 0.84x。",
       "catalysts": [
-        "Opinion: OpenAI, Anthropic and Google Have “a Data Network Effect,” per Nilay Patel. Alphabet’s Lead Gets Harder to Catch (TIKR)",
-        "Opinion: “The Best Days of the AI Trade Are Now in the Rearview Mirror.” Nvidia Holders, Brace Yourselves (TIKR)"
+        "AI Capex Is “Running Into a Lot of Its Own Frications,” per a CNBC Guest. Nvidia Sells Into It (TIKR)",
+        "An NSA Warning Just Rattled Crypto. 2 Cybersecurity Stocks Poised to Profit From the Fear Heading Into 2027 (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -213,8 +213,8 @@
       "summary": "最新收盘 $349.17（日涨跌 +0.37%），较52周高点回撤 -30.0%。",
       "technical_view": "RSI14=51.0，MA20=$384.07，MA60=$379.49，量比 0.89x。",
       "catalysts": [
-        "Tesla Has “Relatively Flat Revenues, Declining Free Cash Flow,” per a Top VC. Optimus and Cybercab Have to Fix That (TIKR)",
-        "Ross Gerber Praises Rivian’s Anthropic Claude Integration, Takes a Swipe at Tesla: ‘Love the Direction’ (Benzinga)"
+        "Dan Ives Says Tesla Investors Now Have to Judge the Stock on Its Own. Here's How to Do It. (Motley Fool)",
+        "TSLA Stock Has Tumbled Over 22% This Year — Gary Black Sees It Falling Further: Here's Why (Stocktwits)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
