@@ -1,6 +1,6 @@
 {
-  "updated_at_bj": "2026-12-17 10:00",
-  "market_date": "2026-12-16",
+  "updated_at_bj": "2026-12-18 09:07",
+  "market_date": "2026-12-17",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
   "stocks": [
@@ -16,16 +16,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.93,
-      "forward_pe": 7.4,
+      "vol_ratio": 1.16,
+      "forward_pe": 8.3,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.93x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.16x。",
       "catalysts": [
-        "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery (Yahoo Finance)",
-        "AI and cybersecurity are on a collision course, Anthropic investor talks cyber risks (Yahoo Finance Video)"
+        "Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad (Yahoo Finance Video)",
+        "Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing (Yahoo Finance Video)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -43,16 +43,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 1.06,
-      "forward_pe": 3.9,
+      "vol_ratio": 1.18,
+      "forward_pe": 4.2,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.06x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.18x。",
       "catalysts": [
-        "Micron stock surges on expanded deal with Apple ahead of highly anticipated earnings (Yahoo Finance)",
-        "What the latest VIX spike may be trying to tell investors (Yahoo Finance Video)"
+        "Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing (Yahoo Finance Video)",
+        "Micron earnings: What they reveal about the AI boom (Yahoo Finance Video)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -70,16 +70,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.9,
-      "forward_pe": 2.6,
+      "vol_ratio": 0.91,
+      "forward_pe": 2.7,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.9x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.91x。",
       "catalysts": [
-        "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys (Investor's Business Daily)",
-        "Sandisk’s Margins Went From 30% to 85% Gross. Micron’s Are Already Past That. Can They Stay There? (TIKR)"
+        "Dow Jones Futures: Nasdaq, Nvidia Fly As Palantir Leads New Buys; Micron Falls Late On Earnings (Investor's Business Daily)",
+        "Sandisk Sinks 7% After Hours as Micron Slides Despite 366% Revenue Surge (TIKR)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -97,16 +97,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 1.27,
-      "forward_pe": 30.9,
+      "vol_ratio": 1.4,
+      "forward_pe": 31.1,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.27x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.4x。",
       "catalysts": [
-        "This might be your last chance to buy a Vision Pro — one of Apple's biggest flops (Yahoo Finance)",
-        "Micron stock surges on expanded deal with Apple ahead of highly anticipated earnings (Yahoo Finance)"
+        "Apple stock could be in serious trouble in 2027 as these risks loom (Yahoo Finance)",
+        "Micron Technology Q1 Earnings Call Highlights (MarketBeat)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -124,16 +124,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 1.11,
-      "forward_pe": 17.4,
+      "vol_ratio": 1.23,
+      "forward_pe": 18.1,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.11x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.23x。",
       "catalysts": [
-        "Cybersecurity experts say don't panic about recent AI announcements (Yahoo Finance)",
-        "US stocks rally, powered by tech shares (Reuters)"
+        "Why Microsoft could be the 'best cybersecurity company in the world' (Yahoo Finance Video)",
+        "OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line (TIKR)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -151,16 +151,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.9,
-      "forward_pe": 17.3,
+      "vol_ratio": 0.93,
+      "forward_pe": 18.2,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.9x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.93x。",
       "catalysts": [
-        "Google Locks In 519K SF In San Francisco Financial District Office Complex (Bisnow)",
-        "This Wall Street Analyst's Top 3 Picks for 2027 Are Too Good to Ignore. I'd Be Buying All 3 of These AI Stock Right Now (Motley Fool)"
+        "Nasdaq Futures Ease After Micron Earnings Fail To Impress Following Strong AI Bounce — NVDA, MU, MRNA, GOOG In Focus (Stocktwits)",
+        "Nvidia Sold $6.5 Billion of Intel Stock and Bought More SpaceX Stock. Here’s Which One I’d Buy. (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -178,16 +178,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 1.14,
-      "forward_pe": 22.9,
+      "vol_ratio": 1.09,
+      "forward_pe": 23.7,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.14x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 1.09x。",
       "catalysts": [
-        "NYC Delivery Protection Act poised to license, regulate Amazon delivery drivers (Yahoo Finance Video)",
-        "Beyond GPUs: Amazon's multibillion-dollar bet on laser chips (Yahoo Finance)"
+        "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city (Yahoo Finance)",
+        "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains (Yahoo Finance Video)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -205,16 +205,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.75,
-      "forward_pe": 167.9,
+      "vol_ratio": 0.72,
+      "forward_pe": 173.7,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.75x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.72x。",
       "catalysts": [
-        "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys (Investor's Business Daily)",
-        "Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs (Stocktwits)"
+        "Tesla faces Robotaxi setback with crash in Round Rock, Texas (Yahoo Finance)",
+        "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027. (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
