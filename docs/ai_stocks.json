@@ -1,5 +1,5 @@
 {
-  "updated_at_bj": "2026-12-19 08:58",
+  "updated_at_bj": "2026-12-20 08:20",
   "market_date": "2026-12-18",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
@@ -24,8 +24,8 @@
       "summary": "最新收盘 $141.22（日涨跌 +2.50%），较52周高点回撤 -41.9%。",
       "technical_view": "RSI14=42.4，MA20=$139.31，MA60=$183.54，量比 1.13x。",
       "catalysts": [
-        "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO (Yahoo Finance)",
-        "Nvidia board talked to administration on Huang return day after removal: NYT (Yahoo Finance Video)"
+        "Fluence Energy (FLNC) Rockets 31% Higher In Just 5 Days. Here’s What Happened (Insider Monkey)",
+        "Semiconductor Stocks Are Historically Cheap. Here Are the Top 5 to Buy for 2027, According to Select Wall Street Analysts. (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -51,8 +51,8 @@
       "summary": "最新收盘 $806.37（日涨跌 -6.22%），较52周高点回撤 -35.7%。",
       "technical_view": "RSI14=60.9，MA20=$715.48，MA60=$837.7，量比 1.63x。",
       "catalysts": [
-        "Markets close out a roller-coaster week as chip stocks rebound (Yahoo Finance Video)",
-        "Stock market today: Dow, S&P 500, Nasdaq extend gains for third day, easing December losses (Yahoo Finance)"
+        "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day (Yahoo Finance)",
+        "Semiconductor Stocks Are Historically Cheap. Here Are the Top 5 to Buy for 2027, According to Select Wall Street Analysts. (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -78,8 +78,8 @@
       "summary": "最新收盘 $92.32（日涨跌 -4.38%），较52周高点回撤 -68.6%。",
       "technical_view": "RSI14=51.8，MA20=$88.77，MA60=$136.69，量比 1.16x。",
       "catalysts": [
-        "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks (Yahoo Finance)",
-        "Micron, Sandisk, Nvidia, CrowdStrike, Tesla, and More Stocks That Explain Today’s Market (Barrons.com)"
+        "NAND Demand Runs “Above Our Available Supply” Through 2028, Says Micron’s CEO. Sandisk’s Near-Term Hit Looks Temporary (TIKR)",
+        "“About Half of Our Volume” for Fiscal 2028 Is Already Contracted, Says Micron’s CEO. The 2028 Bears Have Less Room (TIKR)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -97,16 +97,16 @@
       "rsi14": 35.2,
       "ma20": 344.9,
       "ma60": 343.59,
-      "vol_ratio": 2.94,
+      "vol_ratio": 2.95,
       "forward_pe": 31.9,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $337.76（日涨跌 +2.75%），较52周高点回撤 -6.4%。",
-      "technical_view": "RSI14=35.2，MA20=$344.9，MA60=$343.59，量比 2.94x。",
+      "technical_view": "RSI14=35.2，MA20=$344.9，MA60=$343.59，量比 2.95x。",
       "catalysts": [
-        "Tim Cook Calls It ‘A Proud Milestone’ as Apple Starts Assembling Mac Minis in Houston Under Its $600 Billion U.S. Commitment (24/7 Wall St.)",
-        "Apple's Newest iPhone Could Kick Off a Big Upgrade Cycle. Is the Stock a Buy Before 2027? (Motley Fool)"
+        "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really? (Motley Fool)",
+        "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -124,16 +124,16 @@
       "rsi14": 38.4,
       "ma20": 462.56,
       "ma60": 503.94,
-      "vol_ratio": 2.06,
+      "vol_ratio": 2.08,
       "forward_pe": 18.7,
       "signal": "逢低布局",
       "signal_color": "blue",
       "score": 74,
       "summary": "最新收盘 $452.15（日涨跌 +2.95%），较52周高点回撤 -19.0%。",
-      "technical_view": "RSI14=38.4，MA20=$462.56，MA60=$503.94，量比 2.06x。",
+      "technical_view": "RSI14=38.4，MA20=$462.56，MA60=$503.94，量比 2.08x。",
       "catalysts": [
-        "Hedge Funds’ 5 Favorite Stocks Right Now (Insider Monkey)",
-        "SCHG vs QQQ vs VUG: Which Growth ETF Is the Better Buy for Investors in Their 30s? (24/7 Wall St.)"
+        "Satya Nadella Sold Half His Microsoft Stock for $285 Million in 2021, Weeks Before Washington’s 7% Capital Gains Tax. A 66-Year-Old With 2,500 Shares Can Sell Half and Owe the State $0 (24/7 Wall St.)",
+        "Banks Face “a Massive Capex Cycle” for a Post-Quantum World, per Josh Brown. That’s Bad News for JPMorgan (TIKR)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -151,16 +151,16 @@
       "rsi14": 40.7,
       "ma20": 279.47,
       "ma60": 305.15,
-      "vol_ratio": 1.5,
+      "vol_ratio": 1.54,
       "forward_pe": 18.3,
       "signal": "逢低布局",
       "signal_color": "blue",
       "score": 74,
       "summary": "最新收盘 $282.49（日涨跌 +0.92%），较52周高点回撤 -30.7%。",
-      "technical_view": "RSI14=40.7，MA20=$279.47，MA60=$305.15，量比 1.5x。",
+      "technical_view": "RSI14=40.7，MA20=$279.47，MA60=$305.15，量比 1.54x。",
       "catalysts": [
-        "Where Will Constellation Energy Stock Be in 5 Years? These 3 Nuclear Deals Hold the Answer. (Motley Fool)",
-        "Hedge Funds’ 5 Favorite Stocks Right Now (Insider Monkey)"
+        "Cramer’s OpenAI warning sends a signal to Oracle stock investors (TheStreet)",
+        "Bill Ackman Owns 30 Million Uber Shares. Jim Cramer Says Avoid the Stock as Waymo and Tesla Robotaxis Close In (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -186,8 +186,8 @@
       "summary": "最新收盘 $264.38（日涨跌 +1.91%），较52周高点回撤 -8.0%。",
       "technical_view": "RSI14=56.0，MA20=$255.14，MA60=$255.71，量比 1.97x。",
       "catalysts": [
-        "Is the stock market rally a trap for investors? Is the Nike turnaround an illusion? (Yahoo Finance Video)",
-        "Will NYC's new delivery rules drive up Amazon prices? (Yahoo Finance Video)"
+        "Week in review: Lutnick testifies, NYC takes on Amazon and fresh economic data (Fox Business)",
+        "Toys \"R\" Us Is Back From The Dead... or is it? (The Hustle)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -213,8 +213,8 @@
       "summary": "最新收盘 $393.33（日涨跌 +4.60%），较52周高点回撤 -21.1%。",
       "technical_view": "RSI14=42.6，MA20=$381.74，MA60=$379.24，量比 1.52x。",
       "catalysts": [
-        "Elon Musk No Longer a Trillionaire, but Worth More Than Jeff Bezos, Mark Zuckerberg, Larry Page and Jensen Huang Combined (Benzinga)",
-        "TSLA Recovers Bulk Of Losses From SpaceX Merger Talk Collapse This Week: Seaport Still Sees Near 23% Upside (Stocktwits)"
+        "Bought Tesla Stock for the SpaceX Merger? Here Are Your 3 Options Now. (Motley Fool)",
+        "Tesla (TSLA) Stock Looks Fully Priced Despite Big Sales Ambitions (Simply Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
