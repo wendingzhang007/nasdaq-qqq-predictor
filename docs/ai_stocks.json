@@ -1,6 +1,6 @@
 {
-  "updated_at_bj": "2026-12-23 09:54",
-  "market_date": "2026-12-22",
+  "updated_at_bj": "2026-12-24 10:07",
+  "market_date": "2026-12-23",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
   "stocks": [
@@ -17,15 +17,15 @@
       "ma20": NaN,
       "ma60": NaN,
       "vol_ratio": 0.71,
-      "forward_pe": 8.1,
+      "forward_pe": 8.5,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
       "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.71x。",
       "catalysts": [
-        "Wall Street weighs the fallout from new AI chip restrictions (Yahoo Finance Video)",
-        "2026 laid bare the race between the US and China for AI dominance (Yahoo Finance)"
+        "First quarter red flags, cheap stocks winning out, Jensen Huang apology tour (Yahoo Finance Video)",
+        "Which cheap chip stocks are winning out (Yahoo Finance Video)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -43,16 +43,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.71,
-      "forward_pe": 3.8,
+      "vol_ratio": 0.59,
+      "forward_pe": 3.7,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.71x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.59x。",
       "catalysts": [
-        "Talk Went From “AI Infrastructure Shortages Through 2031” to Falling Spot Prices, per Dan Niles. Micron’s Floors Matter Now (TIKR)",
-        "Prediction: Sandisk Stock Will Skyrocket in 2027 After This Incredible News From Micron Technology (Motley Fool)"
+        "Which cheap chip stocks are winning out (Yahoo Finance Video)",
+        "Jeep-maker price hike sends big signal to Micron, SanDisk stocks (TheStreet)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -70,16 +70,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.73,
-      "forward_pe": 2.4,
+      "vol_ratio": 0.59,
+      "forward_pe": 2.5,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.73x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.59x。",
       "catalysts": [
-        "Prediction: Sandisk Stock Will Skyrocket in 2027 After This Incredible News From Micron Technology (Motley Fool)",
-        "Why Sandisk Stock Plunged Today (Motley Fool)"
+        "Which cheap chip stocks are winning out (Yahoo Finance Video)",
+        "Jeep-maker price hike sends big signal to Micron, SanDisk stocks (TheStreet)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -97,16 +97,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.7,
-      "forward_pe": 32.3,
+      "vol_ratio": 0.54,
+      "forward_pe": 32.4,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.7x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.54x。",
       "catalysts": [
-        "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas (Stocktwits)",
-        "Apple Is on Track to Be the Best \"Magnificent Seven\" Stock of 2026. History Says What the Year's Leader Usually Does Next. (Motley Fool)"
+        "Jim Cramer’s 5 Stocks to Gift a Child for the Next 10 to 20 Years (24/7 Wall St.)",
+        "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution (Reuters)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -124,16 +124,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.64,
-      "forward_pe": 18.9,
+      "vol_ratio": 0.44,
+      "forward_pe": 19.0,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.64x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.44x。",
       "catalysts": [
-        "Big Tech's AI spending kept growing this year: Chart (Yahoo Finance)",
-        "5 Most Valuable Companies in the World Right Now (Insider Monkey)"
+        "ChatGPT faces backlash over a change to its $20 subscription (TheStreet)",
+        "Stock Market Today, Dec. 23: Anthropic Rises on Bullish Sentiment from Wall Street Analysts (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -151,16 +151,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.6,
+      "vol_ratio": 0.51,
       "forward_pe": 18.8,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.6x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.51x。",
       "catalysts": [
-        "'Immediately Contact': Trump Pitches 3 States as Data Center Hubs, Says They Have 'Everything Going'and Want Business (Benzinga)",
-        "5 Most Valuable Companies in the World Right Now (Insider Monkey)"
+        "Prediction: These Will Be Amazon's and Alphabet's Stock Prices by Year-End 2027 (Hint: Only 1 Is a Buy) (Motley Fool)",
+        "ARK Sees Tesla Robotaxis Boosting Demand For Musk’s Boring Company Tunnels: Says Traffic Will Worsen Before Improving (Stocktwits)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -178,16 +178,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.93,
+      "vol_ratio": 0.53,
       "forward_pe": 25.0,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.93x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.53x。",
       "catalysts": [
-        "Majority of investors see an AI capex cliff by 2028, Barclays survey shows (Yahoo Finance)",
-        "Major US grid provider warns of power outages to come: What to know (Yahoo Finance Video)"
+        "Mamdani's win over Amazon could spark a broader Big Tech battle, Uber veteran says (Yahoo Finance)",
+        "Citi calls 2027 'the year of personal agents' — and Google, Meta, and Amazon could cash in (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -205,16 +205,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.52,
-      "forward_pe": 182.0,
+      "vol_ratio": 0.6,
+      "forward_pe": 182.9,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.52x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.6x。",
       "catalysts": [
-        "The 3 events that shaped Tesla in 2026 (Yahoo Finance Video)",
-        "Tesla: 3 wild events that defined an eventful 2026 (Yahoo Finance)"
+        "Tesla delivers its first Cybercab to a private owner (Yahoo Finance Video)",
+        "Tesla delivers first Cybercab to private individual (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
