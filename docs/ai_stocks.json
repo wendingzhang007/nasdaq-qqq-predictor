@@ -1,5 +1,5 @@
 {
-  "updated_at_bj": "2026-12-26 09:57",
+  "updated_at_bj": "2026-12-27 09:08",
   "market_date": "2026-12-24",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
@@ -24,8 +24,8 @@
       "summary": "最新收盘 $141.83（日涨跌 +0.72%），较52周高点回撤 -41.6%。",
       "technical_view": "RSI14=52.3，MA20=$137.54，MA60=$177.72，量比 0.44x。",
       "catalysts": [
-        "My Christmas message to investors: Jensen Huang isn't your investment strategy (Yahoo Finance)",
-        "If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027 (Motley Fool)"
+        "Prediction: Nvidia Could Be the Safest Semiconductor Investment for 2027 Despite Export Restrictions (Motley Fool)",
+        "A 3% Position in Palantir Stock 4 Years Ago Could Be a Third of a Portfolio Today. Here's How Much I'd Keep. (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -51,8 +51,8 @@
       "summary": "最新收盘 $760.19（日涨跌 -1.41%），较52周高点回撤 -39.4%。",
       "technical_view": "RSI14=53.7，MA20=$744.08，MA60=$818.36，量比 0.41x。",
       "catalysts": [
-        "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 (24/7 Wall St.)",
-        "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? (Motley Fool)"
+        "“The Company Is Paying You to Wait”: Micron’s Buyback Lets Holders Sit Through the Cycle Debate (TIKR)",
+        "Micron Stock Is Up More Than 160% in 2026. Should You Wait Until January to Sell? (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -78,8 +78,8 @@
       "summary": "最新收盘 $87.46（日涨跌 +0.17%），较52周高点回撤 -70.3%。",
       "technical_view": "RSI14=36.4，MA20=$90.49，MA60=$128.07，量比 0.47x。",
       "catalysts": [
-        "Nvidia Stock News Is Sending Investors Toward AI Infrastructure Leaders (Simply Wall St.)",
-        "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 (24/7 Wall St.)"
+        "Sandisk Is Up 154.2% in 2026 but 70% Below Its High. $88.9 Billion of Contracts Must Hold (TIKR)",
+        "Opinion: Micron Is 2026’s Most Beaten-Down Top-Quality High-Growth Name, Investor Says. The $1,600 Math Only Needs Earnings to Hold (TIKR)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -105,8 +105,8 @@
       "summary": "最新收盘 $345.67（日涨跌 +0.95%），较52周高点回撤 -4.2%。",
       "technical_view": "RSI14=49.8，MA20=$343.42，MA60=$344.1，量比 0.3x。",
       "catalysts": [
-        "Billionaire George Soros’ Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26% (24/7 Wall St.)",
-        "Every S&P 500 Sector Is Up This Quarter Except Tech, and It’s Dragging the Whole Market Down (24/7 Wall St.)"
+        "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day (Yahoo Finance)",
+        "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -132,8 +132,8 @@
       "summary": "最新收盘 $466.63（日涨跌 +1.40%），较52周高点回撤 -16.4%。",
       "technical_view": "RSI14=56.6，MA20=$456.63，MA60=$500.63，量比 0.27x。",
       "catalysts": [
-        "Is Microsoft (MSFT) Fully Valued Following Its Bosch AI Partnership? (Simply Wall St.)",
-        "Hold AMD Near $480: Export Headlines Keep Volatility High—Here’s What I Need to See to Add More (24/7 Wall St.)"
+        "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks (Motley Fool)",
+        "He Swears He’ll Never Give an AI Company a Dime. His $900,000 401(k) Just Bought One Without Asking Him, and the Wrong Way Out Comes With a $120,600 Tax Bill (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -159,8 +159,8 @@
       "summary": "最新收盘 $292.91（日涨跌 +1.21%），较52周高点回撤 -28.2%。",
       "technical_view": "RSI14=56.5，MA20=$282.66，MA60=$301.68，量比 0.39x。",
       "catalysts": [
-        "Spotify and YouTube have a Jan. 1 problem (TheStreet)",
-        "Michael Burry is buying a chip supplier to Google (TheStreet)"
+        "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks (Motley Fool)",
+        "He Swears He’ll Never Give an AI Company a Dime. His $900,000 401(k) Just Bought One Without Asking Him, and the Wrong Way Out Comes With a $120,600 Tax Bill (24/7 Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -186,8 +186,8 @@
       "summary": "最新收盘 $274.21（日涨跌 +0.35%），较52周高点回撤 -4.5%。",
       "technical_view": "RSI14=72.0，MA20=$259.69，MA60=$257.35，量比 0.35x。",
       "catalysts": [
-        "Amazon.com (AMZN) Cancels $45 Million Sam Altman Biopic (Simply Wall St.)",
-        "“The Bulk Power Overhang Is Over”: Why Generac Stock Keeps Surging (24/7 Wall St.)"
+        "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks (Motley Fool)",
+        "Should Joint Employer Ruling Require Action From Amazon (AMZN) Investors? (Simply Wall St.)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -206,15 +206,15 @@
       "ma20": 385.5,
       "ma60": 381.47,
       "vol_ratio": 0.41,
-      "forward_pe": 182.2,
+      "forward_pe": 181.8,
       "signal": "积极关注",
       "signal_color": "green",
       "score": 78,
       "summary": "最新收盘 $393.52（日涨跌 -0.13%），较52周高点回撤 -19.5%。",
       "technical_view": "RSI14=42.8，MA20=$385.5，MA60=$381.47，量比 0.41x。",
       "catalysts": [
-        "Tesla's new $29,990 car comes with an expensive catch (TheStreet)",
-        "‘Tesla FSD Is Mindblowing,’ Says Elon Musk, Who Also Floated 200 MPGe for Cybercab. Tesla Has Jumped 8% in a Week (24/7 Wall St.)"
+        "America Got Left Behind on EV Tech (The Hustle)",
+        "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks (Motley Fool)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
