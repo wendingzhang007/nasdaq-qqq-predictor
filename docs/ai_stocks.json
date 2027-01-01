@@ -1,6 +1,6 @@
 {
-  "updated_at_bj": "2026-12-31 10:05",
-  "market_date": "2026-12-30",
+  "updated_at_bj": "2027-01-01 10:20",
+  "market_date": "2026-12-31",
   "model_used": "rule-fallback",
   "market_summary": "今日已完成 8 只美股标的量化指标扫描（Gemini 暂未响应，已切换规则引擎兜底）。",
   "stocks": [
@@ -16,16 +16,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.63,
-      "forward_pe": 8.2,
+      "vol_ratio": 0.57,
+      "forward_pe": 8.1,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.63x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.57x。",
       "catalysts": [
-        "Hydra Host co-founder thinks OpenAI Jalapeno chip unlikely to dent Nvidia's lead (Yahoo Finance Video)",
-        "OpenAI's chip bet could change its IPO story (Yahoo Finance Video)"
+        "Growth stocks got punched in the mouth in 2026. Don't count them out. (Yahoo Finance)",
+        "Nvidia lost the stock market crown. History says that usually ends in a rebound: Chart of the Day (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -43,16 +43,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.69,
-      "forward_pe": 3.4,
+      "vol_ratio": 0.73,
+      "forward_pe": 3.3,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.69x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.73x。",
       "catalysts": [
-        "Apple's memory costs are surging — why that's a warning for Micron and Samsung (Yahoo Finance)",
-        "Micron stock has a 2027 pricing problem (TheStreet)"
+        "Unless US Buyers Replace China, Memory Could “End Up in a Down Cycle,” per Matt Bryson. Micron Isn’t Immune (TIKR)",
+        "These Were the Hottest S&P 500 Stocks of 2026 (Kiplinger)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -70,16 +70,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.69,
+      "vol_ratio": 0.7,
       "forward_pe": 2.4,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.69x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.7x。",
       "catalysts": [
-        "Stock market factors are converging for a 'sloppier mess' in 2027, strategist warns (Yahoo Finance)",
-        "Micron Is Up 150% in 2026, and Its CEO Doesn’t “See When Supply Catches Up.” Take Profits, or Buy More? (TIKR)"
+        "Unless US Buyers Replace China, Memory Could “End Up in a Down Cycle,” per Matt Bryson. Micron Isn’t Immune (TIKR)",
+        "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade. (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -97,16 +97,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.68,
-      "forward_pe": 32.2,
+      "vol_ratio": 0.65,
+      "forward_pe": 31.9,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.68x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.65x。",
       "catalysts": [
-        "Does the AI risk feel 'more existential' for the first time? (Yahoo Finance Video)",
-        "Apple's memory costs are surging — why that's a warning for Micron and Samsung (Yahoo Finance)"
+        "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade. (Yahoo Finance)",
+        "What Apple needs to do — and not just say — about AI in 2027 (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -125,15 +125,15 @@
       "ma20": NaN,
       "ma60": NaN,
       "vol_ratio": 0.6,
-      "forward_pe": 19.0,
+      "forward_pe": 18.9,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
       "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.6x。",
       "catalysts": [
-        "Microsoft's AI chief makes 15 bold predictions for 2027 (Yahoo Finance Video)",
-        "What Is Microsoft (MSFT) Signaling With Mustafa Suleyman’s 15 AI Predictions? (Simply Wall St.)"
+        "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback (Yahoo Finance)",
+        "Microsoft (MSFT) Declines More Than Market: Some Information for Investors (Zacks)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -159,8 +159,8 @@
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
       "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.69x。",
       "catalysts": [
-        "Why Akamai Technologies Stock Was a Winner on Wednesday (Motley Fool)",
-        "Nvidia-linked stock hits 52-week high despite declining revenue (TheStreet)"
+        "A hacker stole Gemini AI code from Google. What comes next? (Yahoo Finance Video)",
+        "Musk on Google’s Gemini: “We Probably Need the 3.6T to Match Neon 2.” That’s a Win for Alphabet (TIKR)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -178,16 +178,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.66,
-      "forward_pe": 24.9,
+      "vol_ratio": 0.7,
+      "forward_pe": 24.7,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.66x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.7x。",
       "catalysts": [
-        "3 Great Companies on My Watch List for 2027, and the Stock Price I'd Want for Each (Motley Fool)",
-        "Goldman Sees Amazon’s AI Business at About $137 Billion in 2028, More Than All of AWS in 2025 (TIKR)"
+        "Markets wrap up trading year, restaurant bankruptcies surge in 2026 (Yahoo Finance Video)",
+        "Amazon is outperforming its hyperscaler rivals: 3 things to watch in 2027 (Yahoo Finance Video)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
@@ -205,16 +205,16 @@
       "rsi14": null,
       "ma20": NaN,
       "ma60": NaN,
-      "vol_ratio": 0.62,
-      "forward_pe": 179.0,
+      "vol_ratio": 0.77,
+      "forward_pe": 180.5,
       "signal": "持有观望",
       "signal_color": "amber",
       "score": 62,
       "summary": "最新收盘 $nan（日涨跌 +nan%），较52周高点回撤 nan%。",
-      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.62x。",
+      "technical_view": "RSI14=None，MA20=$nan，MA60=$nan，量比 0.77x。",
       "catalysts": [
-        "Tesla is headed for its biggest annual stock decline since 2022 (Yahoo Finance)",
-        "Elon Musk's golden rule that he wants SpaceX, Tesla employees to follow (Yahoo Finance Video)"
+        "Tesla stock suffers second-worst annual decline of all time (Yahoo Finance)",
+        "Tesla debuts Optimus V3 in action (Yahoo Finance)"
       ],
       "risks": [
         "AI 服务暂不可用（All Gemini models failed: aistudio:gemini-2.5-pro HTTP 404: ），当前为规则引擎兜底评估"
